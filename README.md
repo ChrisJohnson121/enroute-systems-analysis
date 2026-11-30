@@ -1,0 +1,122 @@
+# EnRoute Ride-Service System: Analysis & Design
+
+Systems analysis and database design for **EnRoute**, a made-up ride-service app where customers request rides, drivers pick them up, and every trip ends with a payment and a rating.
+
+This started as an in-class team project for INFO 3234 (Systems Analysis) at UNC Charlotte, and I decided to keep building on it.
+
+## What I learned
+
+Having a solid blueprint before building the ERD saved me a lot of time. I started with the Level-0 diagram and then condensed it into the context diagram. Around that point, I started learning about password hashing and payment tokens, so I broke the first process, customer registration, out into its own Level-1 diagram to show exactly how that data gets handled.
+
+The data flows ended up giving me many of the attributes for the table design. If data was moving through a process, it had to be stored somewhere, so walking through each flow gave me most of the attributes I needed.
+
+I also came away understanding how much the relationships between tables matter. The cardinality and foreign keys decide how everything connects, and they're what make the business rules enforceable. For example, a ride can't move to Accepted unless it has a driver and a vehicle that driver actually owns.
+
+## What I found most interesting
+
+The part that stuck with me most was how a database can do its job without ever storing the sensitive data itself. EnRoute never saves a customer's real password or card number.
+
+Passwords are stored as hashes. When someone signs up, the password runs through a one-way function and only the result gets saved. At login, whatever they type is hashed the same way and compared to what's stored, so the system can verify them without knowing the actual password. The sample data uses bcrypt-style placeholders to show what that looks like.
+
+Cards work in a similar way with payment tokens. The payment processor holds the real card number, and the database only keeps a token that stands in for it, plus the last 4 digits so customers can tell their cards apart. Even if someone got into this database, they'd walk away without a single usable password or card number.
+
+## What's in this repo
+
+```
+enroute-systems-analysis/
+├── database/
+│   ├── schema.sql          # MySQL schema: 7 tables, keys and business-rule constraints
+│   └── sample_data.sql     # Fictional test data to load after the schema
+├── diagrams/
+│   ├── enroute-erd.png
+│   ├── enroute-context-diagram.png
+│   ├── enroute-dfd-level-0.png
+│   └── enroute-dfd-level-1-register-customer.png
+└── source/
+    └── enroute-system-diagrams.vsdx   # Editable Visio source for all diagrams
+```
+
+## Process modeling (DFDs)
+
+These diagrams show how data moves through EnRoute. I made all of the diagrams in Microsoft Visio.
+
+- **Context diagram:** the whole system as one process, plus the 3 sources/sinks that send data into it and get data back.
+- **Level-0 DFD:** breaks that process into the 6 main processes (customer registration, driver registration, login, ride requests, ride assignment and payments) and the 4 data stores they read from and write to.
+- **Level-1 DFD (Register Customer):** zooms in on customer registration and walks through it step by step.
+
+![Level-0 DFD](diagrams/enroute-dfd-level-0.png)
+
+## Data model (ERD)
+
+The ERD has 7 entities. Each one has a primary key, and foreign keys connect them, with cardinality rules for how many of one thing can link to another.
+
+- **Customer:** the riders. One customer can have many rides and many saved payment methods (both one-to-many), and email and phone number are unique so the same person can't sign up twice.
+- **Employee:** the drivers. Each one has a unique license number, and one driver can register one or more vehicles (one-to-many).
+- **Vehicle:** keyed by its 17-character VIN, with a foreign key back to the driver who owns it and a unique license plate.
+- **Ride:** the core transaction table. Every ride requires a customer, but the driver and vehicle foreign keys stay null until the ride is accepted. Its status (`Requested`, `Accepted`, `In Progress`, `Completed`, `Canceled`) controls which fields are allowed to be filled in.
+- **Rating:** an optional one-to-one with Ride. A ride can have zero or one rating, and the score is limited to 1–5.
+- **Payment_Method:** a customer's saved cards, stored as a payment token plus the last 4 digits. The full card number never touches the database.
+- **Payment:** a one-to-one with Ride that records the amount, the tip and the payment status (`Pending`, `Completed`, `Refunded`, `Failed`), linked to the payment method that was charged.
+
+![ERD](diagrams/enroute-erd.png)
+
+## Business rules built into the database
+
+The data model was implemented as a 7-table MySQL schema. A lot of the rules live in the schema itself, so bad data gets rejected by the database instead of relying on the app to catch it:
+
+- **No driver, no accepted ride.** A ride that's `Requested` or `Canceled` can't have a driver or vehicle. Once it's `Accepted`, `In Progress` or `Completed`, it has to have both (`chk_ride_driver`).
+- **The driver has to actually own the car.** A composite foreign key on `Vin_Number` and `Emp_ID` makes sure every ride uses a real driver and vehicle pair.
+- **Only finished rides get a finish time.** `Completed_At` has to be filled in for completed rides and left empty for everything else (`chk_ride_completed_at`).
+- **Ratings stay between 1 and 5**, and each ride can only be rated once.
+- **One payment per ride.** Its status can only be `Pending`, `Completed`, `Refunded` or `Failed`.
+- **No duplicate accounts.** Emails, phone numbers, license numbers, license plates and payment tokens all have to be unique.
+- **No raw passwords or card numbers.** Only password hashes, payment tokens and the last 4 digits get stored.
+
+## Sample data
+
+The sample data was generated with Claude (AI), and all of it is fake.
+
+| Table | Rows |
+|---|---|
+| Customer | 10 |
+| Employee (drivers) | 6 |
+| Vehicle | 7 |
+| Payment_Method | 12 |
+| Ride | 25 |
+| Rating | 15 |
+| Payment | 18 |
+
+It covers rides in every status and a couple of payments that didn't go through. This is to see if all the constraints are working properly.
+
+## How to run it
+
+You'll need MySQL 8.0.16 or newer. Older versions don't enforce `CHECK` constraints.
+
+```bash
+mysql -u <user> -p < database/schema.sql
+mysql -u <user> -p < database/sample_data.sql
+```
+
+Heads up: `schema.sql` drops and recreates the `enroute` database, so run it on a test server.
+
+To check that everything loaded, this pulls every completed ride with its customer, driver, fare and rating:
+
+```sql
+USE enroute;
+
+SELECT r.Ride_ID,
+       CONCAT(c.Cust_FName, ' ', c.Cust_LName) AS customer,
+       CONCAT(e.Emp_FName, ' ', e.Emp_LName)   AS driver,
+       r.Fare,
+       rt.Score
+FROM Ride r
+JOIN Customer c      ON c.Cust_ID = r.Cust_ID
+JOIN Employee e      ON e.Emp_Id  = r.Emp_Id
+LEFT JOIN Rating rt  ON rt.Ride_ID = r.Ride_ID
+WHERE r.Ride_Status = 'Completed'
+ORDER BY r.Ride_ID;
+```
+
+## Tools
+
+MySQL · Microsoft Visio · ERD and DFD modeling · Claude (AI, for generating sample data)
