@@ -85,8 +85,9 @@ Cust_ID int not null,
 Card_Type varchar(40) not null,
 Last_Four_Digits char(4) not null,
 Payment_Token varchar(255) not null unique,
-constraint Cust_ID 
-	foreign key (Cust_ID) references Customer(Cust_ID)
+constraint Cust_ID
+	foreign key (Cust_ID) references Customer(Cust_ID),
+constraint chk_last_four_digits CHECK (Last_Four_Digits REGEXP '^[0-9]{4}$')
 );
 
 create table Payment(
