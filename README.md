@@ -71,6 +71,7 @@ The data model was implemented as a 7-table MySQL schema. A lot of the rules liv
 - **One payment per ride.** Its status can only be `Pending`, `Completed`, `Refunded` or `Failed`.
 - **No duplicate accounts.** Emails, phone numbers, license numbers, license plates and payment tokens all have to be unique.
 - **No raw passwords or card numbers.** Only password hashes, payment tokens and the last 4 digits get stored.
+- **The last 4 digits have to be numbers.** `Last_Four_Digits` must be exactly 4 digits from 0 to 9, so values like `abcd` or `12a4` are rejected (`chk_last_four_digits`).
 
 ## Sample data
 
