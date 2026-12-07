@@ -26,7 +26,10 @@ Cards work in a similar way with payment tokens. The payment processor holds the
 enroute-systems-analysis/
 ├── database/
 │   ├── schema.sql          # MySQL schema: 7 tables, keys and business-rule constraints
-│   └── sample_data.sql     # Fictional test data to load after the schema
+│   ├── sample_data.sql     # Fictional test data to load after the schema
+│   └── analytics_data.sql  # ~9,000 realistic rides for analytics (generated)
+├── python/
+│   └── generate_data.py    # Rebuilds analytics_data.sql (optional)
 ├── diagrams/
 │   ├── enroute-erd.png
 │   ├── enroute-context-diagram.png
@@ -89,14 +92,49 @@ The sample data was generated with Claude (AI), and all of it is fake.
 
 It covers rides in every status and a couple of payments that didn't go through. This is to see if all the constraints are working properly.
 
+## Analytics data
+
+`analytics_data.sql` adds a much bigger dataset on top of the sample data, shaped like a real ride-sharing app, so there's something worth analyzing. It only adds rows and doesn't change the schema.
+
+| Table | Rows added |
+|---|---|
+| Customer | 400 |
+| Employee (drivers) | 45 |
+| Vehicle | 55 |
+| Payment_Method | 572 |
+| Ride | 9,086 (June 1 – December 6, 2026) |
+| Rating | 5,775 |
+| Payment | 8,223 |
+
+Patterns built in:
+- Weekday rush hours (7–9am, 5–7pm), busy Friday and Saturday nights, and early-morning airport trips
+- Steady growth (about 8% more rides each month), plus spikes on game and concert days at Bank of America Stadium, Spectrum Center and Truist Field
+- A few customers who ride a lot and many who ride now and then, plus full-time and part-time drivers, a few of them rated lower
+- Fares based on the distance between real Charlotte locations, higher at busy times
+- About 9–10% of rides canceled, about 70% of finished rides rated, and about 45% tipped
+- A few payments that failed or were refunded (refunds are more likely after a bad rating)
+
+People, cards and vehicles are all fictional. To change the data, edit `python/generate_data.py` and run it. It uses a fixed random seed, so you get the same file every time:
+
+```bash
+python python/generate_data.py
+```
+
 ## How to run it
 
 You'll need MySQL 8.0.16 or newer. Older versions don't enforce `CHECK` constraints.
 
+Load the three files in this order:
+
 ```bash
 mysql -u <user> -p < database/schema.sql
 mysql -u <user> -p < database/sample_data.sql
+mysql -u <user> -p < database/analytics_data.sql
 ```
+
+In MySQL Workbench, open each file (**File → Open SQL Script**) and run it (lightning bolt icon), in the same order. You can skip `analytics_data.sql` if you only want the small sample data.
+
+`analytics_data.sql` loads in a single transaction. If anything fails, nothing gets added. Running it a second time fails on duplicate IDs instead of loading the data twice.
 
 Heads up: `schema.sql` drops and recreates the `enroute` database, so run it on a test server.
 
