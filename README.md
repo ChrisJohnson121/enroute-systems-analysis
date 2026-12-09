@@ -8,18 +8,23 @@ This started as an in-class team project for INFO 3234 (Systems Analysis) at UNC
 
 Having a solid blueprint before building the ERD saved me a lot of time. I started with the Level-0 diagram and then condensed it into the context diagram. Around that point, I started learning about password hashing and payment tokens, so I broke the first process, customer registration, out into its own Level-1 diagram to show exactly how that data gets handled.
 
-The data flows ended up giving me many of the attributes for the table design. If data was moving through a process, it had to be stored somewhere, so walking through each flow gave me most of the attributes I needed.
+The data flows gave me many of the attributes for the table design. If data was moving through a process, it had to be stored somewhere, so walking through each flow gave me most of the attributes I needed.
 
-I also came away understanding how much the relationships between tables matter. The cardinality and foreign keys decide how everything connects, and they're what make the business rules enforceable. For example, a ride can't move to Accepted unless it has a driver and a vehicle that driver actually owns.
+I also came away understanding how much the relationships between tables matter. Cardinality and foreign keys determine how everything connects, and they make the business rules enforceable. For example, a ride can't move to Accepted unless it has a driver and a vehicle that driver actually owns.
 
 ## What I found most interesting
 
 The part that stuck with me most was how a database can do its job without ever storing the sensitive data itself. EnRoute never saves a customer's real password or card number.
 
-Passwords are stored as hashes. When someone signs up, the password runs through a one-way function and only the result gets saved. At login, whatever they type is hashed the same way and compared to what's stored, so the system can verify them without knowing the actual password. The sample data uses bcrypt-style placeholders to show what that looks like.
+Passwords are stored as hashes. When someone signs up, the password runs through a one-way function, and only the result gets saved. At login, whatever they type is hashed the same way and compared to what's stored, so the system can verify them without knowing the actual password. The sample data uses bcrypt-style placeholders to show what that looks like.
 
 Cards work in a similar way with payment tokens. The payment processor holds the real card number, and the database only keeps a token that stands in for it, plus the last 4 digits so customers can tell their cards apart. Even if someone got into this database, they'd walk away without a single usable password or card number.
 
+
+## AI USE
+How I used AI in this project: I used AI in a multitude of ways to increase my productivity. What I think is the most important way that I used AI was to teach me concepts that I was uncomfortable with and, in some cases, I just hadn't learned yet. Using AI as a teacher is such an important tool when it comes to learning; Claude would help explain concepts to me and help me implement them when I would become stuck, but there is a caveat: you must be able to check the output that AI leads you to with your own knowledge and not blindly trust what it gives you. I also used it to help generate the tests that enforce my business rules as well as generate data that I can query to see different patterns that emerge.      
+
+AI Model: Claude Opus 5.5
 ## What's in this repo
 
 ```
