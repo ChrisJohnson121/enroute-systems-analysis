@@ -146,7 +146,7 @@ Every run writes one workbook, named by ISO week (for example `reports/2026-W49_
 | Top Customers | The 10 customers who spent the most, with tips and the ratings they gave |
 | New Customers | Everyone whose first ride was that week |
 
-For the week of November 30, 2026: 398 rides, 90% completed, $6,737.75 in revenue and 15 new customers.
+For the week of November 30, 2026: 398 rides, 90% completed, $6,371.05 in revenue and 15 new customers.
 
 ```bash
 python python/run_reports.py                     # last week
@@ -159,7 +159,7 @@ I first built this as a daily report that picked up new rows by ID. Because the 
 
 ## Tests
 
-The `python/tests/` folder has a pytest suite (95 tests):
+The `python/tests/` folder has a pytest suite (99 tests):
 
 - **Database rules:** tries to insert bad data (a completed ride with no driver, a rating of 6, a duplicate email and so on) and checks that MySQL rejects it with the right error.
 - **Data generator:** checks the generated data against the same rules as the schema, and that the realistic patterns (rush hours, growth, cancellation rates) are actually there.

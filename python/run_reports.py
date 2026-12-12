@@ -5,6 +5,8 @@ previous Monday-Sunday (pass --week YYYY-MM-DD to report the week containing
 any other date) and adds one line to reports/report_log.txt.
 
 Rides belong to the week they were requested in (Ride.Requested_At).
+Revenue, tips and customer spend count only payments that went through
+(Payment_Status = 'Completed'); refunded, failed and pending payments are left out.
 """
 import argparse
 import os
@@ -33,6 +35,8 @@ RIDES_SQL = text("""
            r.Emp_Id,
            CONCAT(e.Emp_FName, ' ', e.Emp_LName)   AS driver,
            p.Tip,
+           p.Payment_Status,
+           p.Amount,
            rt.Score
     from Ride AS r
     join Customer AS c      ON c.Cust_ID = r.Cust_ID
@@ -77,7 +81,14 @@ def load_rides(conn, start, end):
     rides["Score"] = rides["Score"].astype(float)
     rides["Fare"] = rides["Fare"].astype(float)
     rides["Tip"] = rides["Tip"].astype(float)
+    rides["Amount"] = rides["Amount"].astype(float)
     return rides
+
+
+def paid(rides, column):
+    """column where the ride's payment went through, 0 everywhere else.
+    Refunded, failed and pending payments are not money the business kept."""
+    return rides[column].where(rides["Payment_Status"] == "Completed", 0.0).fillna(0.0)
 
 
 # ---- summary -----------------------------------------------------------
@@ -106,8 +117,8 @@ def metrics(rides):
         "Canceled": canceled,
         "Completion rate": _ratio(len(completed), total),
         "Cancellation rate": _ratio(canceled, total),
-        "Revenue": round(float(completed["Fare"].sum()), 2),
-        "Tips": round(float(rides["Tip"].sum()), 2),
+        "Revenue": round(float(paid(rides, "Amount").sum()), 2),
+        "Tips": round(float(paid(rides, "Tip").sum()), 2),
         "Average fare": _mean(completed["Fare"]),
         "Average rating": _mean(rides["Score"]),
     }
@@ -150,7 +161,7 @@ def daily_breakdown(rides, monday):
         "Rides": rides.groupby(day).size(),
         "Completed": completed.groupby(day).sum(),
         "Canceled": (rides["Ride_Status"] == "Canceled").groupby(day).sum(),
-        "Revenue": rides["Fare"].where(completed, 0.0).groupby(day).sum(),
+        "Revenue": paid(rides, "Amount").groupby(day).sum(),
     }).reindex(days, fill_value=0)
     by_day = by_day.astype({"Rides": int, "Completed": int, "Canceled": int,
                             "Revenue": float})
@@ -162,9 +173,10 @@ def daily_breakdown(rides, monday):
 def top_drivers(rides, n=10):
     """Drivers ranked by completed rides, then revenue."""
     done = rides[rides["Ride_Status"] == "Completed"]
-    top = (done.groupby(["Emp_Id", "driver"])
+    top = (done.assign(_paid=paid(done, "Amount"))
+               .groupby(["Emp_Id", "driver"])
                .agg(**{"Completed rides": ("Ride_ID", "size"),
-                       "Revenue": ("Fare", "sum"),
+                       "Revenue": ("_paid", "sum"),
                        "Average rating": ("Score", "mean")})
                .reset_index()
                .rename(columns={"driver": "Driver"})
@@ -173,14 +185,14 @@ def top_drivers(rides, n=10):
 
 
 def top_customers(rides, n=10):
-    """Customers ranked by what they spent on completed rides."""
-    spent = rides["Fare"].where(rides["Ride_Status"] == "Completed", 0.0)
-    top = (rides.assign(_done=rides["Ride_Status"] == "Completed", _spent=spent)
+    """Customers ranked by what they actually paid (completed payments only)."""
+    top = (rides.assign(_done=rides["Ride_Status"] == "Completed",
+                        _spent=paid(rides, "Amount"), _tips=paid(rides, "Tip"))
                 .groupby(["Cust_ID", "customer"])
                 .agg(**{"Rides": ("Ride_ID", "size"),
                         "Completed": ("_done", "sum"),
                         "Spent": ("_spent", "sum"),
-                        "Tips": ("Tip", "sum"),
+                        "Tips": ("_tips", "sum"),
                         "Average rating given": ("Score", "mean")})
                 .reset_index()
                 .rename(columns={"customer": "Customer"})

@@ -1,0 +1,26 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  generator-tests:
+    # These tests build the analytics data in memory, so they need no database.
+    # The database rule and report tests will get their own job with a MySQL service.
+    name: Data generator tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.15"
+          cache: pip
+
+      - name: Install packages
+        run: pip install -r requirements.txt
+
+      - name: Run generator tests
+        run: pytest python/tests/test_generate_data.py -v

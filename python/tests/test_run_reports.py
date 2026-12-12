@@ -8,6 +8,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
+import pandas as pd
 from conftest import run
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -67,6 +68,9 @@ def test_load_rides_window(conn, ids):
     assert list(rides["Ride_ID"]) == [first, last]
     row = rides.iloc[0]
     assert row["Tip"] == 3.0
+    assert row["Payment_Status"] == "Completed"
+    assert row["Amount"] == 20.0
+    assert pd.isna(rides.iloc[1]["Payment_Status"])        # no payment row yet
     assert row["Score"] == 5
     assert row["customer"] == "Test Rider"
     assert row["driver"] == "Test Driver"
@@ -75,22 +79,34 @@ def test_load_rides_window(conn, ids):
 
 # ---- summary metrics ---------------------------------------------------
 
-import pandas as pd  # noqa: E402
-
 COLUMNS = ["Ride_ID", "Requested_At", "Ride_Status", "Fare", "Cust_ID", "customer",
-           "Emp_Id", "driver", "Tip", "Score"]
+           "Emp_Id", "driver", "Tip", "Score", "Payment_Status", "Amount"]
 
 
 def frame(rows):
     """A rides DataFrame shaped like load_rides() output.
-    Each row: (status, fare, tip, score, customer, driver, requested_at)."""
+    Each row: (status, fare, tip, score, customer, driver, requested_at[, payment]).
+    payment defaults to 'Completed' for completed rides and None otherwise."""
     data = []
-    for i, (status, fare, tip, score, customer, driver, when) in enumerate(rows, 1):
+    for i, row in enumerate(rows, 1):
+        status, fare, tip, score, customer, driver, when = row[:7]
+        payment = row[7] if len(row) > 7 else ("Completed" if status == "Completed" else None)
         data.append({"Ride_ID": i, "Requested_At": pd.Timestamp(when), "Ride_Status": status,
                      "Fare": fare, "Cust_ID": hash(customer) % 1000, "customer": customer,
                      "Emp_Id": None if driver is None else hash(driver) % 1000,
-                     "driver": driver, "Tip": tip, "Score": score})
-    return pd.DataFrame(data, columns=COLUMNS).astype({"Fare": float, "Tip": float})
+                     "driver": driver, "Tip": tip, "Score": score,
+                     "Payment_Status": payment, "Amount": fare if payment else None})
+    return pd.DataFrame(data, columns=COLUMNS).astype(
+        {"Fare": float, "Tip": float, "Amount": float})
+
+
+# Three completed rides whose payment did not go through, plus one that did.
+UNPAID = frame([
+    ("Completed", 10.0, 2.0, 5, "Ann Lee", "Dan Cole", "2030-01-08 09:00"),
+    ("Completed", 20.0, 4.0, 3, "Ann Lee", "Dan Cole", "2030-01-08 10:00", "Refunded"),
+    ("Completed", 30.0, None, None, "Ann Lee", "Dan Cole", "2030-01-08 11:00", "Failed"),
+    ("Completed", 40.0, None, None, "Ann Lee", "Dan Cole", "2030-01-08 12:00", "Pending"),
+])
 
 
 SAMPLE = frame([
@@ -260,3 +276,29 @@ def test_each_sheet_is_an_excel_table(tmp_path):
     assert list(drivers) == ["TopDrivers"]
     assert drivers["TopDrivers"].ref == "A1:B3"
     assert wb["New Customers"].tables["NewCustomers"].ref == "A1:B2"   # header + blank row
+
+
+# ---- revenue counts only payments that went through --------------------
+
+def test_revenue_and_tips_count_only_completed_payments():
+    m = rr.metrics(UNPAID)
+    assert m["Completed"] == 4            # all four rides still happened
+    assert m["Revenue"] == 10.0           # but only one payment was collected
+    assert m["Tips"] == 2.0               # the refunded ride's tip is not income
+
+
+def test_daily_revenue_counts_only_completed_payments():
+    daily = rr.daily_breakdown(UNPAID, date(2030, 1, 7))
+    assert daily.iloc[1]["Revenue"] == 10.0
+
+
+def test_top_drivers_revenue_counts_only_completed_payments():
+    top = rr.top_drivers(UNPAID)
+    assert top.iloc[0]["Completed rides"] == 4
+    assert top.iloc[0]["Revenue"] == 10.0
+
+
+def test_top_customers_spent_counts_only_completed_payments():
+    top = rr.top_customers(UNPAID)
+    assert top.iloc[0]["Spent"] == 10.0
+    assert top.iloc[0]["Tips"] == 2.0
