@@ -40,7 +40,6 @@ enroute-systems-analysis/
 │   └── tests/              # pytest suite: database rules, data generator, report
 ├── reports/
 │   └── 2026-W49_weekly_report.xlsx   # Example weekly report
-├── docs/                   # Design notes and build plans
 ├── diagrams/
 │   ├── enroute-erd.png
 │   ├── enroute-context-diagram.png
