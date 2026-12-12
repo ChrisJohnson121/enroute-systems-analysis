@@ -1,90 +1,283 @@
-"""Daily EnRoute report: new customers and new rides since the last run.
+"""Weekly EnRoute report.
 
-Windows Task Scheduler runs this every morning at 8 AM. Each run:
-  1. reads reports/state.json to see the highest Cust_ID / Ride_ID it reported last time
-  2. pulls every customer and ride with a higher ID (those are the new ones)
-  3. writes them to reports/YYYY-MM-DD_new_customers.csv and ..._new_rides.csv
-     (no file on a day with nothing new; a second run the same day adds to the file)
-  4. saves the new highest IDs so tomorrow only picks up what came after
-  5. adds one line to reports/report_log.txt saying what happened
+Windows Task Scheduler runs this every Monday at 8 AM. Each run reports on the
+previous Monday-Sunday (pass --week YYYY-MM-DD to report the week containing
+any other date) and adds one line to reports/report_log.txt.
 
-The very first run has no state.json, so it reports everything already in the database.
+Rides belong to the week they were requested in (Ride.Requested_At).
 """
-import json
+import argparse
 import os
 import sys
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import pandas as pd
 from dotenv import load_dotenv
+from openpyxl.worksheet.table import Table, TableStyleInfo
 from sqlalchemy import URL, create_engine, text
 
 # Build every path from this file's location, because Task Scheduler does not
 # start the script inside the project folder.
 PROJECT_DIR = Path(__file__).resolve().parents[1]
 REPORTS_DIR = PROJECT_DIR / "reports"
-STATE_FILE = REPORTS_DIR / "state.json"
 LOG_FILE = REPORTS_DIR / "report_log.txt"
 
-EMPTY_STATE = {"last_cust_id": 0, "last_ride_id": 0}
-
-NEW_CUSTOMERS_SQL = text("""
-    select Cust_ID, Cust_FName, Cust_LName, Cust_Email, Phone_Num
-    from Customer
-    where Cust_ID > :last_cust_id
-    order BY Cust_ID
-""")
-
-NEW_RIDES_SQL = text("""
+RIDES_SQL = text("""
     select r.Ride_ID,
            r.Requested_At,
-           CONCAT(c.Cust_FName, ' ', c.Cust_LName) AS customer,
-           CONCAT(e.Emp_FName, ' ', e.Emp_LName)   AS driver,
-           r.Pick_Up_Location,
-           r.Drop_Off_Location,
            r.Ride_Status,
            r.Fare,
-           r.Completed_At
+           r.Cust_ID,
+           CONCAT(c.Cust_FName, ' ', c.Cust_LName) AS customer,
+           r.Emp_Id,
+           CONCAT(e.Emp_FName, ' ', e.Emp_LName)   AS driver,
+           p.Tip,
+           rt.Score
     from Ride AS r
     join Customer AS c      ON c.Cust_ID = r.Cust_ID
-    left JOIN Employee AS e ON e.Emp_Id  = r.Emp_Id
-    where r.Ride_ID > :last_ride_id
-    order BY r.Ride_ID
+    left join Employee AS e ON e.Emp_Id  = r.Emp_Id
+    left join Payment AS p  ON p.Ride_ID = r.Ride_ID
+    left join Rating AS rt  ON rt.Ride_ID = r.Ride_ID
+    where r.Requested_At >= :start and r.Requested_At < :end
+    order by r.Ride_ID
 """)
 
 
-def load_state(path):
-    """The highest IDs reported last time, or zeros if this is the first run."""
-    if not path.exists():
-        return dict(EMPTY_STATE)
-    return json.loads(path.read_text())
+# ---- dates -------------------------------------------------------------
+
+def week_bounds(any_day):
+    """(Monday, next Monday) for the week containing any_day."""
+    monday = any_day - timedelta(days=any_day.weekday())
+    return monday, monday + timedelta(days=7)
 
 
-def save_state(path, state):
-    path.write_text(json.dumps(state, indent=2))
+def previous_week_start(today):
+    """Monday of the week before today's week: the week a Monday run reports."""
+    return week_bounds(today)[0] - timedelta(days=7)
 
 
-def find_new(conn, state):
-    """Customers and rides added since the IDs in state."""
-    customers = pd.read_sql(NEW_CUSTOMERS_SQL, conn, params=state)
-    rides = pd.read_sql(NEW_RIDES_SQL, conn, params=state)
-    return customers, rides
+def quarter_start(day):
+    """First day of day's calendar quarter."""
+    return date(day.year, 3 * ((day.month - 1) // 3) + 1, 1)
 
 
-def next_state(state, customers, rides):
-    """Move the high-water marks up to the newest IDs just reported."""
+def report_name(monday):
+    year, week, _ = monday.isocalendar()
+    return f"{year}-W{week:02d}_weekly_report.xlsx"
+
+
+# ---- loading -----------------------------------------------------------
+
+def load_rides(conn, start, end):
+    """Every ride requested in [start, end), with customer, driver, tip and rating."""
+    rides = pd.read_sql(RIDES_SQL, conn, params={"start": start, "end": end})
+    # An empty week comes back with untyped columns, so set the types here.
+    rides["Requested_At"] = pd.to_datetime(rides["Requested_At"])
+    rides["Score"] = rides["Score"].astype(float)
+    rides["Fare"] = rides["Fare"].astype(float)
+    rides["Tip"] = rides["Tip"].astype(float)
+    return rides
+
+
+# ---- summary -----------------------------------------------------------
+
+METRICS = ["Rides requested", "Completed", "Canceled", "Completion rate",
+           "Cancellation rate", "Revenue", "Tips", "Average fare", "Average rating"]
+
+
+def _ratio(part, whole):
+    return part / whole if whole else None
+
+
+def _mean(series):
+    return None if series.dropna().empty else float(series.mean())
+
+
+def metrics(rides):
+    """The headline numbers for one set of rides. Rates are 0-1; blank (None)
+    when there is nothing to divide by."""
+    total = len(rides)
+    completed = rides[rides["Ride_Status"] == "Completed"]
+    canceled = int((rides["Ride_Status"] == "Canceled").sum())
     return {
-        "last_cust_id": int(customers["Cust_ID"].max()) if not customers.empty else state["last_cust_id"],
-        "last_ride_id": int(rides["Ride_ID"].max()) if not rides.empty else state["last_ride_id"],
+        "Rides requested": total,
+        "Completed": len(completed),
+        "Canceled": canceled,
+        "Completion rate": _ratio(len(completed), total),
+        "Cancellation rate": _ratio(canceled, total),
+        "Revenue": round(float(completed["Fare"].sum()), 2),
+        "Tips": round(float(rides["Tip"].sum()), 2),
+        "Average fare": _mean(completed["Fare"]),
+        "Average rating": _mean(rides["Score"]),
     }
 
 
-def write_report(df, path):
-    """Save new rows. Skip if there are none; add to the end if today's file exists."""
-    if df.empty:
-        return
-    df.to_csv(path, mode="a", header=not path.exists(), index=False)
+def summary_table(this_week, last_week, quarter_to_date):
+    """One row per metric: this week, last week, % change, quarter to date."""
+    now, before, qtd = metrics(this_week), metrics(last_week), metrics(quarter_to_date)
+    rows = []
+    for name in METRICS:
+        change = None
+        if now[name] is not None and before[name]:
+            change = (now[name] - before[name]) / before[name]
+        rows.append({"Metric": name, "This week": now[name], "Last week": before[name],
+                     "% change": change, "Quarter to date": qtd[name]})
+    return pd.DataFrame(rows)
+
+
+# ---- detail sheets -----------------------------------------------------
+
+NEW_CUSTOMERS_SQL = text("""
+    select c.Cust_ID,
+           CONCAT(c.Cust_FName, ' ', c.Cust_LName) AS Customer,
+           c.Cust_Email                           AS Email,
+           MIN(r.Requested_At)                    AS `First ride`
+    from Customer AS c
+    join Ride AS r ON r.Cust_ID = c.Cust_ID
+    group by c.Cust_ID, Customer, Email
+    having `First ride` >= :start and `First ride` < :end
+    order by `First ride`
+""")
+
+
+def daily_breakdown(rides, monday):
+    """Seven rows, Monday to Sunday; days with no rides show zeros."""
+    days = pd.date_range(monday, periods=7, freq="D")
+    day = rides["Requested_At"].dt.normalize()
+    completed = rides["Ride_Status"] == "Completed"
+    by_day = pd.DataFrame({
+        "Rides": rides.groupby(day).size(),
+        "Completed": completed.groupby(day).sum(),
+        "Canceled": (rides["Ride_Status"] == "Canceled").groupby(day).sum(),
+        "Revenue": rides["Fare"].where(completed, 0.0).groupby(day).sum(),
+    }).reindex(days, fill_value=0)
+    by_day = by_day.astype({"Rides": int, "Completed": int, "Canceled": int,
+                            "Revenue": float})
+    by_day.insert(0, "Day", days.day_name())
+    by_day.insert(0, "Date", days.date)
+    return by_day.reset_index(drop=True)
+
+
+def top_drivers(rides, n=10):
+    """Drivers ranked by completed rides, then revenue."""
+    done = rides[rides["Ride_Status"] == "Completed"]
+    top = (done.groupby(["Emp_Id", "driver"])
+               .agg(**{"Completed rides": ("Ride_ID", "size"),
+                       "Revenue": ("Fare", "sum"),
+                       "Average rating": ("Score", "mean")})
+               .reset_index()
+               .rename(columns={"driver": "Driver"})
+               .sort_values(["Completed rides", "Revenue"], ascending=False))
+    return top.drop(columns="Emp_Id").head(n).reset_index(drop=True)
+
+
+def top_customers(rides, n=10):
+    """Customers ranked by what they spent on completed rides."""
+    spent = rides["Fare"].where(rides["Ride_Status"] == "Completed", 0.0)
+    top = (rides.assign(_done=rides["Ride_Status"] == "Completed", _spent=spent)
+                .groupby(["Cust_ID", "customer"])
+                .agg(**{"Rides": ("Ride_ID", "size"),
+                        "Completed": ("_done", "sum"),
+                        "Spent": ("_spent", "sum"),
+                        "Tips": ("Tip", "sum"),
+                        "Average rating given": ("Score", "mean")})
+                .reset_index()
+                .rename(columns={"customer": "Customer"})
+                .sort_values("Spent", ascending=False))
+    return top.drop(columns="Cust_ID").head(n).reset_index(drop=True)
+
+
+def new_customers(conn, start, end):
+    """Customers whose first-ever ride was requested in [start, end)."""
+    return pd.read_sql(NEW_CUSTOMERS_SQL, conn, params={"start": start, "end": end})
+
+
+# ---- the workbook ------------------------------------------------------
+
+MONEY = '"$"#,##0.00'
+PERCENT = "0.0%"
+DECIMAL = "0.00"
+MONEY_COLUMNS = {"Revenue", "Spent", "Tips"}
+DECIMAL_COLUMNS = {"Average rating", "Average rating given"}
+# In the Summary sheet the format depends on the row, not the column.
+MONEY_ROWS = {"Revenue", "Tips", "Average fare"}
+PERCENT_ROWS = {"Completion rate", "Cancellation rate"}
+TABLE_STYLE = "TableStyleMedium2"   # blue header, banded rows
+
+
+def build_report(conn, monday):
+    """All five sheets for the week starting monday, in workbook order."""
+    start, end = week_bounds(monday)
+    this_week = load_rides(conn, start, end)
+    last_week = load_rides(conn, start - timedelta(days=7), start)
+    quarter = load_rides(conn, quarter_start(start), end)
+    return {
+        "Summary": summary_table(this_week, last_week, quarter),
+        "Daily": daily_breakdown(this_week, start),
+        "Top Drivers": top_drivers(this_week),
+        "Top Customers": top_customers(this_week),
+        "New Customers": new_customers(conn, start, end),
+    }
+
+
+def _format_summary(ws):
+    for row in ws.iter_rows(min_row=2):
+        metric = row[0].value
+        for cell in row[1:]:
+            header = ws.cell(row=1, column=cell.column).value
+            if header == "% change" or metric in PERCENT_ROWS:
+                cell.number_format = PERCENT
+            elif metric in MONEY_ROWS:
+                cell.number_format = MONEY
+            elif metric == "Average rating":
+                cell.number_format = DECIMAL
+
+
+def _format_columns(ws):
+    for column in ws.iter_cols(min_row=1):
+        header = column[0].value
+        fmt = MONEY if header in MONEY_COLUMNS else DECIMAL if header in DECIMAL_COLUMNS else None
+        if fmt:
+            for cell in column[1:]:
+                cell.number_format = fmt
+
+
+def _make_table(ws, name):
+    """Turn the sheet's data into a styled Excel table with filter buttons.
+    An empty sheet keeps one blank row, because a table needs a body."""
+    last_row = max(ws.max_row, 2)
+    ref = f"A1:{ws.cell(row=1, column=ws.max_column).column_letter}{last_row}"
+    table = Table(displayName=name.replace(" ", ""), ref=ref)
+    table.tableStyleInfo = TableStyleInfo(name=TABLE_STYLE, showRowStripes=True)
+    ws.add_table(table)
+    ws.freeze_panes = "A2"   # header stays visible while scrolling
+
+
+def write_workbook(sheets, path):
+    """Each DataFrame on its own sheet as a styled table, with number formats
+    and fitted column widths."""
+    with pd.ExcelWriter(path, engine="openpyxl") as writer:
+        for name, df in sheets.items():
+            df.to_excel(writer, sheet_name=name, index=False)
+            ws = writer.sheets[name]
+            _format_summary(ws) if name == "Summary" else _format_columns(ws)
+            _make_table(ws, name)
+            for column in ws.columns:
+                width = max(len(str(c.value)) for c in column if c.value is not None)
+                ws.column_dimensions[column[0].column_letter].width = width + 6
+
+
+# ---- running -----------------------------------------------------------
+
+def parse_args(argv):
+    """The Monday of the week to report: --week picks the week containing that
+    date; otherwise last week."""
+    parser = argparse.ArgumentParser(description="Write the weekly EnRoute report.")
+    parser.add_argument("--week", type=date.fromisoformat,
+                        help="any date (YYYY-MM-DD) in the week to report; default: last week")
+    args = parser.parse_args(argv)
+    return week_bounds(args.week)[0] if args.week else previous_week_start(date.today())
 
 
 def make_engine():
@@ -106,21 +299,18 @@ def log(message):
         f.write(line + "\n")
 
 
-def main():
+def main(argv=None):
     REPORTS_DIR.mkdir(exist_ok=True)
     try:
-        state = load_state(STATE_FILE)
+        monday = parse_args(argv)
         with make_engine().connect() as conn:
-            customers, rides = find_new(conn, state)
+            sheets = build_report(conn, monday)
+        name = report_name(monday)
+        write_workbook(sheets, REPORTS_DIR / name)
 
-        today = date.today().isoformat()
-        write_report(customers, REPORTS_DIR / f"{today}_new_customers.csv")
-        write_report(rides, REPORTS_DIR / f"{today}_new_rides.csv")
-
-        # Only save the new state after both files are written, so a failed
-        # run gets retried with the same rows tomorrow.
-        save_state(STATE_FILE, next_state(state, customers, rides))
-        log(f"OK  {len(customers)} new customers, {len(rides)} new rides")
+        summary = sheets["Summary"].set_index("Metric")["This week"]
+        log(f"OK  {name[:8]}: {int(summary['Rides requested'])} rides, "
+            f"${summary['Revenue']:,.2f} revenue -> {name}")
     except Exception as exc:
         log(f"FAILED  {type(exc).__name__}: {exc}")
         sys.exit(1)   # makes Task Scheduler show the run as failed
