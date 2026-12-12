@@ -34,14 +34,22 @@ enroute-systems-analysis/
 │   ├── sample_data.sql     # Fictional test data to load after the schema
 │   └── analytics_data.sql  # ~9,000 realistic rides for analytics (generated)
 ├── python/
-│   └── generate_data.py    # Rebuilds analytics_data.sql (optional)
+│   ├── generate_data.py    # Rebuilds analytics_data.sql (optional)
+│   ├── run_reports.py      # Weekly Excel report (runs every Monday)
+│   ├── connect_test.py     # Quick check that Python can reach the database
+│   └── tests/              # pytest suite: database rules, data generator, report
+├── reports/
+│   └── 2026-W49_weekly_report.xlsx   # Example weekly report
+├── docs/                   # Design notes and build plans
 ├── diagrams/
 │   ├── enroute-erd.png
 │   ├── enroute-context-diagram.png
 │   ├── enroute-dfd-level-0.png
 │   └── enroute-dfd-level-1-register-customer.png
-└── source/
-    └── enroute-system-diagrams.vsdx   # Editable Visio source for all diagrams
+├── source/
+│   └── enroute-system-diagrams.vsdx   # Editable Visio source for all diagrams
+├── requirements.txt        # Python packages
+└── .env.example            # Database settings template (copy to .env)
 ```
 
 ## Process modeling (DFDs)
@@ -125,6 +133,45 @@ People, cards and vehicles are all fictional. To change the data, edit `python/g
 python python/generate_data.py
 ```
 
+## Weekly report
+
+`python/run_reports.py` turns the ride data into a weekly Excel report, the kind of summary a manager would get every Monday morning. Windows Task Scheduler runs it every Monday at 8 AM, and it covers the previous Monday through Sunday. Each ride counts toward the week it was requested in.
+
+Every run writes one workbook, named by ISO week (for example `reports/2026-W49_weekly_report.xlsx`). Each sheet is a formatted Excel table with filter buttons:
+
+| Sheet | What it shows |
+|---|---|
+| Summary | Rides, completed, canceled, completion and cancellation rates, revenue, tips, average fare and average rating, with this week, last week, % change and quarter to date |
+| Daily | Rides, completions, cancellations and revenue for each day |
+| Top Drivers | The 10 drivers with the most completed rides, with revenue and average rating |
+| Top Customers | The 10 customers who spent the most, with tips and the ratings they gave |
+| New Customers | Everyone whose first ride was that week |
+
+For the week of November 30, 2026: 398 rides, 90% completed, $6,737.75 in revenue and 15 new customers.
+
+```bash
+python python/run_reports.py                     # last week
+python python/run_reports.py --week 2026-11-30   # the week containing any date
+```
+
+Each run adds a line to `reports/report_log.txt`. If a run fails, it logs the error and exits with an error code so Task Scheduler shows it as failed. A week with no rides still gets a workbook, just with zeros.
+
+I first built this as a daily report that picked up new rows by ID. Because the data doesn't change, every run came back empty. Switching to dates fixed that and made it possible to re-run any past week.
+
+## Tests
+
+The `python/tests/` folder has a pytest suite (95 tests):
+
+- **Database rules:** tries to insert bad data (a completed ride with no driver, a rating of 6, a duplicate email and so on) and checks that MySQL rejects it with the right error.
+- **Data generator:** checks the generated data against the same rules as the schema, and that the realistic patterns (rush hours, growth, cancellation rates) are actually there.
+- **Weekly report:** checks the week and quarter date math, every metric, empty weeks and the Excel output.
+
+The database tests run inside a transaction that gets rolled back, so they never change your data.
+
+```bash
+pytest python/tests
+```
+
 ## How to run it
 
 You'll need MySQL 8.0.16 or newer. Older versions don't enforce `CHECK` constraints.
@@ -142,6 +189,22 @@ In MySQL Workbench, open each file (**File → Open SQL Script**) and run it (li
 `analytics_data.sql` loads in a single transaction. If anything fails, nothing gets added. Running it a second time fails on duplicate IDs instead of loading the data twice.
 
 Heads up: `schema.sql` drops and recreates the `enroute` database, so run it on a test server.
+
+### Python setup
+
+The report, the tests and the data generator need Python 3 and the packages in `requirements.txt`:
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate          # Windows (macOS/Linux: source .venv/bin/activate)
+pip install -r requirements.txt
+```
+
+Copy `.env.example` to `.env` and fill in your MySQL details. `.env` is gitignored, so your password stays off GitHub. To check that Python can reach the database:
+
+```bash
+python python/connect_test.py
+```
 
 To check that everything loaded, this pulls every completed ride with its customer, driver, fare and rating:
 
@@ -163,4 +226,4 @@ ORDER BY r.Ride_ID;
 
 ## Tools
 
-MySQL · Microsoft Visio · ERD and DFD modeling · Claude (AI, for generating sample data)
+MySQL · Microsoft Visio · ERD and DFD modeling · Python · pandas · SQLAlchemy · openpyxl · pytest · Windows Task Scheduler · Claude (AI)
