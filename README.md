@@ -1,5 +1,7 @@
 # EnRoute Ride-Service System: Analysis & Design
 
+[![tests](https://github.com/ChrisJohnson121/enroute-systems-analysis/actions/workflows/tests.yml/badge.svg)](https://github.com/ChrisJohnson121/enroute-systems-analysis/actions/workflows/tests.yml)
+
 Systems analysis and database design for **EnRoute**, a made-up ride-service app where customers request rides, drivers pick them up, and every trip ends with a payment and a rating.
 
 This started as an in-class team project for INFO 3234 (Systems Analysis) at UNC Charlotte, and I decided to keep building on it.
