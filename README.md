@@ -8,14 +8,14 @@ This started as an in-class team project for INFO 3234 (Systems Analysis) at UNC
 
 ## Key findings
 
-The ride data is generated, so these show the analysis and not real-world results. The queries are in [`database/analysis_queries.sql`](database/analysis_queries.sql).
+The ride data is made up, so these aren't real-world results, but they show the kind of questions you can answer with this database. All of the queries are in [`database/analysis_queries.sql`](database/analysis_queries.sql).
 
-- **Demand:** Saturday is the busiest day (2,294 rides) and 6 PM is the busiest hour (768 rides).
-- **Revenue:** monthly revenue grew 45% from June ($20,193) to November ($29,270).
-- **Cancellations:** 864 rides were canceled, worth $17,129.82 in fares.
-- **Drivers:** 5 drivers with 100 or more rides average between 3.62 and 3.72 stars, compared with 4.25 for all rides.
-- **Customers:** the top 10% of paying customers (37 people) bring in about 52% of revenue.
-- **Events:** Saturdays with a game or concert average about 126 rides, compared with 52 on a normal Saturday.
+- Saturday is the busiest day with 2,294 rides, and 6 PM is the busiest hour with 768.
+- Revenue went up every month, from $20,193 in June to $29,270 in November. That's 45% growth.
+- 864 rides were canceled, which adds up to $17,129.82 in fares.
+- 5 drivers with at least 100 rides have ratings between 3.62 and 3.72. The average for all rides is 4.25.
+- The top 10% of paying customers (37 people) bring in about 52% of the revenue.
+- Saturdays with a game or concert get about 126 rides, and a normal Saturday gets about 52.
 
 ## What I learned
 
@@ -122,7 +122,7 @@ It covers rides in every status and a couple of payments that didn't go through.
 
 ## Analytics data
 
-`analytics_data.sql` adds a much bigger dataset on top of the sample data, shaped like a real ride-sharing app, so there's something worth analyzing. It only adds rows and doesn't change the schema.
+The sample data was too small to analyze, so `analytics_data.sql` adds about 9,000 more rides that act like a real ride-sharing app. It only adds rows and doesn't change the schema.
 
 | Table | Rows added |
 |---|---|
@@ -134,7 +134,7 @@ It covers rides in every status and a couple of payments that didn't go through.
 | Rating | 5,775 |
 | Payment | 8,223 |
 
-Patterns built in:
+Some of the patterns in the data:
 - Weekday rush hours (7–9am, 5–7pm), busy Friday and Saturday nights, and early-morning airport trips
 - Steady growth (about 8% more rides each month), plus spikes on game and concert days at Bank of America Stadium, Spectrum Center and Truist Field
 - A few customers who ride a lot and many who ride now and then, plus full-time and part-time drivers, a few of them rated lower
@@ -142,7 +142,7 @@ Patterns built in:
 - About 9–10% of rides canceled, about 70% of finished rides rated, and about 45% tipped
 - A few payments that failed or were refunded (refunds are more likely after a bad rating)
 
-People, cards and vehicles are all fictional. To change the data, edit `python/generate_data.py` and run it. It uses a fixed random seed, so you get the same file every time:
+All of the people, cards and vehicles are fake. If you want to change the data, edit `python/generate_data.py` and run it again. The random seed is fixed, so you get the same file every time:
 
 ```bash
 python python/generate_data.py
@@ -150,9 +150,9 @@ python python/generate_data.py
 
 ## Weekly report
 
-`python/run_reports.py` turns the ride data into a weekly Excel report, the kind of summary a manager would get every Monday morning. Windows Task Scheduler runs it every Monday at 8 AM, and it covers the previous Monday through Sunday. Each ride counts toward the week it was requested in.
+`python/run_reports.py` makes a weekly Excel report like one a manager might get on Monday morning. Windows Task Scheduler runs it every Monday at 8 AM, and it covers the week before, Monday through Sunday. Rides are counted in the week they were requested.
 
-Every run writes one workbook, named by ISO week (for example `reports/2026-W49_weekly_report.xlsx`). Each sheet is a formatted Excel table with filter buttons:
+Each run makes one workbook named after the week number, like `reports/2026-W49_weekly_report.xlsx`. Every sheet is an Excel table you can filter:
 
 | Sheet | What it shows |
 |---|---|
@@ -169,7 +169,7 @@ python python/run_reports.py                     # last week
 python python/run_reports.py --week 2026-11-30   # the week containing any date
 ```
 
-Each run adds a line to `reports/report_log.txt`. If a run fails, it logs the error and exits with an error code so Task Scheduler shows it as failed. A week with no rides still gets a workbook, just with zeros.
+Each run also adds a line to `reports/report_log.txt`. If something goes wrong, the error gets logged and Task Scheduler shows the run as failed. The ride data stops on December 6, 2026, so any week after that still gets a report, but it's all zeros.
 
 I first built this as a daily report that picked up new rows by ID. Because the data doesn't change, every run came back empty. Switching to dates fixed that and made it possible to re-run any past week.
 
@@ -177,9 +177,9 @@ I first built this as a daily report that picked up new rows by ID. Because the 
 
 The `python/tests/` folder has a pytest suite (99 tests):
 
-- **Database rules:** tries to insert bad data (a completed ride with no driver, a rating of 6, a duplicate email and so on) and checks that MySQL rejects it with the right error.
-- **Data generator:** checks the generated data against the same rules as the schema, and that the realistic patterns (rush hours, growth, cancellation rates) are actually there.
-- **Weekly report:** checks the week and quarter date math, every metric, empty weeks and the Excel output.
+- **Database rules:** these try to insert bad data, like a completed ride with no driver, a rating of 6 or a duplicate email, and make sure MySQL rejects it.
+- **Data generator:** these make sure the generated data follows the schema rules and that patterns like rush hours and monthly growth actually show up.
+- **Weekly report:** these check the dates, the numbers, empty weeks and the Excel file itself.
 
 The database tests run inside a transaction that gets rolled back, so they never change your data.
 
