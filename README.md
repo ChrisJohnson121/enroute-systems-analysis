@@ -6,6 +6,17 @@ Systems analysis and database design for **EnRoute**, a made-up ride-service app
 
 This started as an in-class team project for INFO 3234 (Systems Analysis) at UNC Charlotte, and I decided to keep building on it.
 
+## Key findings
+
+The ride data is generated, so these show the analysis and not real-world results. The queries are in [`database/analysis_queries.sql`](database/analysis_queries.sql).
+
+- **Demand:** Saturday is the busiest day (2,294 rides) and 6 PM is the busiest hour (768 rides).
+- **Revenue:** monthly revenue grew 45% from June ($20,193) to November ($29,270).
+- **Cancellations:** 864 rides were canceled, worth $17,129.82 in fares.
+- **Drivers:** 5 drivers with 100 or more rides average between 3.62 and 3.72 stars, compared with 4.25 for all rides.
+- **Customers:** the top 10% of paying customers (37 people) bring in about 52% of revenue.
+- **Events:** Saturdays with a game or concert average about 126 rides, compared with 52 on a normal Saturday.
+
 ## What I learned
 
 Having a solid blueprint before building the ERD saved me a lot of time. I started with the Level-0 diagram and then condensed it into the context diagram. Around that point, I started learning about password hashing and payment tokens, so I broke the first process, customer registration, out into its own Level-1 diagram to show exactly how that data gets handled.
@@ -26,6 +37,8 @@ Cards work in a similar way with payment tokens. The payment processor holds the
 ## AI USE
 How I used AI in this project: I used AI in a multitude of ways to increase my productivity. What I think is the most important way that I used AI was to teach me concepts that I was uncomfortable with and, in some cases, I just hadn't learned yet. Using AI as a teacher is such an important tool when it comes to learning; Claude would help explain concepts to me and help me implement them when I would become stuck, but there is a caveat: you must be able to check the output that AI leads you to with your own knowledge and not blindly trust what it gives you. I also used it to help generate the tests that enforce my business rules as well as generate data that I can query to see different patterns that emerge.      
 
+For the SQL analysis, I wrote the demand and revenue queries myself. AI helped me refine them and wrote the rest.
+
 AI Model: Claude Opus 5.5
 ## What's in this repo
 
@@ -34,7 +47,8 @@ enroute-systems-analysis/
 ├── database/
 │   ├── schema.sql          # MySQL schema: 7 tables, keys and business-rule constraints
 │   ├── sample_data.sql     # Fictional test data to load after the schema
-│   └── analytics_data.sql  # ~9,000 realistic rides for analytics (generated)
+│   ├── analytics_data.sql  # ~9,000 realistic rides for analytics (generated)
+│   └── analysis_queries.sql  # SQL queries behind the key findings
 ├── python/
 │   ├── generate_data.py    # Rebuilds analytics_data.sql (optional)
 │   ├── run_reports.py      # Weekly Excel report (runs every Monday)
