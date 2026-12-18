@@ -32,7 +32,11 @@ Having a solid blueprint before building the ERD saved me a lot of time. I start
 
 The data flows gave me many of the attributes for the table design. If data was moving through a process, it had to be stored somewhere, so walking through each flow gave me most of the attributes I needed.
 
-I also came away understanding how much the relationships between tables matter. Cardinality and foreign keys determine how everything connects, and they make the business rules enforceable. For example, a ride can't move to Accepted unless it has a driver and a vehicle that driver actually owns.
+I also came away understanding how much the relationships between tables matter. Cardinality and foreign keys determine how everything connects, and they make the business rules enforceable. For example, a ride can't move to Accepted unless it has a driver and a vehicle that driver actually owns. 
+
+I also learned a lot more about Python and external libraries, and this project has made me want to get better at Python and become a better coder. That's what led me to the automation part of the project; I wanted to automate some repetitive querying and dashboard updates. I set up a Python file that would run every Monday at 8 am that would show analytics of the previous week 
+
+I also learned how to use AI as a tool without relying on it for everything, and the different ways it can be used.
 
 ## What I found most interesting
 
@@ -42,13 +46,15 @@ Passwords are stored as hashes. When someone signs up, the password runs through
 
 Cards work in a similar way with payment tokens. The payment processor holds the real card number, and the database only keeps a token that stands in for it, plus the last 4 digits so customers can tell their cards apart. Even if someone got into this database, they'd walk away without a single usable password or card number.
 
+I also found the Idea of automation so cool, so I started to dive deeper into that and how to effectively set up automation using Python.
+
 ## How I used AI
 
 I used AI (Claude Opus 5.5) in several ways to work faster. The most important was as a teacher. It explained concepts I wasn't comfortable with or hadn't learned yet, and it helped me implement them when I got stuck. The catch is that you have to check what AI gives you against your own knowledge instead of trusting it blindly.
 
 I also used it to help write the tests that enforce the business rules and to generate data I could query for patterns.
 
-For the SQL analysis, I wrote the demand and revenue queries myself. AI helped me refine them and wrote the rest. AI also built the first version of the Power BI dashboard.
+For the SQL analysis, I wrote queries myself. AI helped me refine them. Admittedly, a lot of the Python was made by Claude Code, but it gave me the motivation to get better at Python, and I am currently doing that.
 
 ## What's in this repo
 
