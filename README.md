@@ -7,11 +7,11 @@ Systems analysis and database design for **EnRoute**, a made-up ride-service app
 - **Database:** a 7-table MySQL schema that enforces business rules with keys and `CHECK` constraints
 - **Analysis:** SQL queries over about 9,000 generated rides, plus a one-page Power BI dashboard
 - **Automation:** a Python weekly Excel report that Windows Task Scheduler runs every Monday
-- **Testing:** 99 pytest tests, with GitHub Actions running the generator tests on every push
+- **Testing:** 99 pytest tests, all run by GitHub Actions against a MySQL 8.0 container on every push
 
 **Tools:** MySQL, Python (pandas, SQLAlchemy, openpyxl, pytest), Power BI, Microsoft Visio, GitHub Actions, Claude, Claude Code
 
-This started as an in-class team project for INFO 3234 (Systems Analysis) at UNC Charlotte, and I decided to keep building on it.
+This started as a class project for INFO 3234 (Systems Analysis) at UNC Charlotte, and I decided to keep building on it.
 
 ## Key findings
 
@@ -60,6 +60,8 @@ For the SQL analysis, I wrote queries myself. AI helped me refine them. Admitted
 
 ```
 enroute-systems-analysis/
+├── .github/workflows/
+│   └── tests.yml           # CI: runs all tests against MySQL on every push
 ├── database/
 │   ├── schema.sql          # MySQL schema: 7 tables, keys and business-rule constraints
 │   ├── sample_data.sql     # Fictional test data to load after the schema
@@ -222,6 +224,8 @@ The `python/tests/` folder has a pytest suite (99 tests):
 
 The database tests run inside a transaction that gets rolled back, so they never change your data.
 
+On every push, GitHub Actions starts a MySQL 8.0 container, loads the three SQL files and runs all 99 tests. The workflow is in [`.github/workflows/tests.yml`](.github/workflows/tests.yml).
+
 ```bash
 pytest python/tests
 ```
@@ -272,7 +276,7 @@ SELECT r.Ride_ID,
        rt.Score
 FROM Ride r
 JOIN Customer c      ON c.Cust_ID = r.Cust_ID
-JOIN Employee e      ON e.Emp_Id  = r.Emp_Id
+JOIN Employee e      ON e.Emp_ID  = r.Emp_ID
 LEFT JOIN Rating rt  ON rt.Ride_ID = r.Ride_ID
 WHERE r.Ride_Status = 'Completed'
 ORDER BY r.Ride_ID;

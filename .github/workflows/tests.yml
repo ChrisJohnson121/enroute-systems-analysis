@@ -6,11 +6,32 @@ on:
   pull_request:
 
 jobs:
-  generator-tests:
-    # These tests build the analytics data in memory, so they need no database.
-    # The database rule and report tests will get their own job with a MySQL service.
-    name: Data generator tests
+  tests:
+    # Runs the whole pytest suite: database rules, data generator and weekly report.
+    # A MySQL service container gives the database tests a real server to run against.
+    name: All tests (MySQL 8.0)
     runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci-only-password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pci-only-password"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+
+    env:
+      ENROUTE_DB_USER: root
+      ENROUTE_DB_PASSWORD: ci-only-password
+      ENROUTE_DB_HOST: 127.0.0.1
+      ENROUTE_DB_PORT: 3306
+      ENROUTE_DB_NAME: enroute
+
     steps:
       - uses: actions/checkout@v4
 
@@ -22,5 +43,13 @@ jobs:
       - name: Install packages
         run: pip install -r requirements.txt
 
-      - name: Run generator tests
-        run: pytest python/tests/test_generate_data.py -v
+      - name: Load the database
+        env:
+          MYSQL_PWD: ci-only-password
+        run: |
+          for f in schema sample_data analytics_data; do
+            mysql -h 127.0.0.1 -u root < database/$f.sql
+          done
+
+      - name: Run all tests
+        run: pytest python/tests -v
