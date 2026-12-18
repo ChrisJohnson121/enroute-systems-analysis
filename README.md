@@ -9,7 +9,7 @@ Systems analysis and database design for **EnRoute**, a made-up ride-service app
 - **Automation:** a Python weekly Excel report that Windows Task Scheduler runs every Monday
 - **Testing:** 99 pytest tests, with GitHub Actions running the generator tests on every push
 
-**Tools:** MySQL, Python (pandas, SQLAlchemy, openpyxl, pytest), Power BI, Microsoft Visio, GitHub Actions
+**Tools:** MySQL, Python (pandas, SQLAlchemy, openpyxl, pytest), Power BI, Microsoft Visio, GitHub Actions, Claude, Claude Code
 
 This started as an in-class team project for INFO 3234 (Systems Analysis) at UNC Charlotte, and I decided to keep building on it.
 
