@@ -4,6 +4,13 @@
 
 Systems analysis and database design for **EnRoute**, a made-up ride-service app where customers request rides, drivers pick them up, and every trip ends with a payment and a rating.
 
+- **Database:** a 7-table MySQL schema that enforces business rules with keys and `CHECK` constraints
+- **Analysis:** SQL queries over about 9,000 generated rides, plus a one-page Power BI dashboard
+- **Automation:** a Python weekly Excel report that Windows Task Scheduler runs every Monday
+- **Testing:** 99 pytest tests, with GitHub Actions running the generator tests on every push
+
+**Tools:** MySQL, Python (pandas, SQLAlchemy, openpyxl, pytest), Power BI, Microsoft Visio, GitHub Actions
+
 This started as an in-class team project for INFO 3234 (Systems Analysis) at UNC Charlotte, and I decided to keep building on it.
 
 ## Key findings
@@ -35,13 +42,14 @@ Passwords are stored as hashes. When someone signs up, the password runs through
 
 Cards work in a similar way with payment tokens. The payment processor holds the real card number, and the database only keeps a token that stands in for it, plus the last 4 digits so customers can tell their cards apart. Even if someone got into this database, they'd walk away without a single usable password or card number.
 
+## How I used AI
 
-## AI USE
-How I used AI in this project: I used AI in a multitude of ways to increase my productivity. What I think is the most important way that I used AI was to teach me concepts that I was uncomfortable with and, in some cases, I just hadn't learned yet. Using AI as a teacher is such an important tool when it comes to learning; Claude would help explain concepts to me and help me implement them when I would become stuck, but there is a caveat: you must be able to check the output that AI leads you to with your own knowledge and not blindly trust what it gives you. I also used it to help generate the tests that enforce my business rules as well as generate data that I can query to see different patterns that emerge.      
+I used AI (Claude Opus 5.5) in several ways to work faster. The most important was as a teacher. It explained concepts I wasn't comfortable with or hadn't learned yet, and it helped me implement them when I got stuck. The catch is that you have to check what AI gives you against your own knowledge instead of trusting it blindly.
+
+I also used it to help write the tests that enforce the business rules and to generate data I could query for patterns.
 
 For the SQL analysis, I wrote the demand and revenue queries myself. AI helped me refine them and wrote the rest. AI also built the first version of the Power BI dashboard.
 
-AI Model: Claude Opus 5.5
 ## What's in this repo
 
 ```
