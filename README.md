@@ -11,7 +11,7 @@ Systems analysis and database design for **EnRoute**, a made-up ride-service app
 
 **Tools:** MySQL, Python (pandas, SQLAlchemy, openpyxl, pytest), Power BI, Microsoft Visio, GitHub Actions, Claude, Claude Code
 
-This started as a class project for INFO 3234 (Systems Analysis) at UNC Charlotte, and I decided to keep building on it.
+This started as a class project for INFO 3234 (Systems Analysis & Design) at UNC Charlotte, and I decided to keep building on it.
 
 ## Key findings
 
