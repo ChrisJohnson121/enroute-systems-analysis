@@ -79,7 +79,7 @@ def ids(conn):
             lic=f"TEST-LIC-{n}").lastrowid
         vin = f"TESTVIN000000000{n}"  # 17 characters
         run(conn, """
-            INSERT INTO Vehicle (Vin_Number, Emp_Id, Make, Model, License_Plate)
+            INSERT INTO Vehicle (Vin_Number, Emp_ID, Make, Model, License_Plate)
             VALUES (:vin, :emp, 'Test', 'Car', :plate)
         """, vin=vin, emp=emp, plate=f"TEST-PLT-{n}")
         drivers.append(emp)
@@ -102,7 +102,7 @@ def make_ride(conn, ids):
         if completed_at == "default":
             completed_at = "2026-11-01 10:20:00" if status == "Completed" else None
         return run(conn, """
-            INSERT INTO Ride (Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location,
+            INSERT INTO Ride (Cust_ID, Emp_ID, Vin_Number, Fare, Pick_Up_Location,
                               Drop_Off_Location, Ride_Status, Requested_At, Completed_At)
             VALUES (:c, :e, :v, 20.00, 'A', 'B', :s, '2026-11-01 10:00:00', :done)
         """, c=ids["cust"], e=emp, v=vin, s=status, done=completed_at).lastrowid

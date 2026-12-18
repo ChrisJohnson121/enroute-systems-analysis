@@ -46,20 +46,24 @@ WHERE Ride_Status = 'Canceled';
 -- 4. Which drivers have low ratings but a lot of rides?
 -- LEFT JOIN because not every ride gets rated
 
-SELECT e.Emp_Id, Emp_FName, Emp_LName, COUNT(*) AS rides, ROUND(AVG(Score), 2) AS avg_rating
+SELECT e.Emp_ID, Emp_FName, Emp_LName, COUNT(*) AS rides, ROUND(AVG(Score), 2) AS avg_rating
 FROM Employee AS e
-JOIN Ride AS r ON r.Emp_Id = e.Emp_Id
+JOIN Ride AS r ON r.Emp_ID = e.Emp_ID
 LEFT JOIN Rating AS rt ON rt.Ride_ID = r.Ride_ID
 WHERE Ride_Status = 'Completed'
-GROUP BY e.Emp_Id, Emp_FName, Emp_LName
+GROUP BY e.Emp_ID, Emp_FName, Emp_LName
 HAVING rides >= 100 AND avg_rating < 4
 ORDER BY avg_rating;
+
+-- average rating across all rated rides, for comparison
+SELECT ROUND(AVG(Score), 2) AS avg_rating_all_rides
+FROM Rating;
 
 -- 5 drivers are between 3.62 and 3.72. The average for all rides is 4.25.
 
 
 -- 5. How much revenue comes from the top 10% of customers?
--- 368 customers have paid for a ride, so the top 10% is 37
+-- 365 customers have a completed payment, so the top 10% is 37 (rounded up)
 
 -- total revenue
 SELECT SUM(Amount) AS total_revenue

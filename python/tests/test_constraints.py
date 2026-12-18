@@ -60,7 +60,7 @@ def test_cannot_update_ride_to_accepted_without_driver(conn, make_ride):
 
 def test_accepting_a_ride_with_driver_and_vehicle_works(conn, ids, make_ride):
     ride = make_ride("Requested", emp=None, vin=None)
-    run(conn, """UPDATE Ride SET Ride_Status = 'Accepted', Emp_Id = :e, Vin_Number = :v
+    run(conn, """UPDATE Ride SET Ride_Status = 'Accepted', Emp_ID = :e, Vin_Number = :v
                  WHERE Ride_ID = :r""", e=ids["drivers"][0], v=ids["vins"][0], r=ride)
     assert run(conn, "SELECT Ride_Status FROM Ride WHERE Ride_ID = :r",
                r=ride).scalar() == "Accepted"
@@ -93,7 +93,7 @@ def test_ride_requires_customer(conn):
 
 def test_vehicle_driver_must_exist(conn):
     expect_error(conn, FOREIGN_KEY, """
-        INSERT INTO Vehicle (Vin_Number, Emp_Id, Make, Model, License_Plate)
+        INSERT INTO Vehicle (Vin_Number, Emp_ID, Make, Model, License_Plate)
         VALUES ('TESTVIN0000000099', -1, 'X', 'Y', 'TEST-PLT-99')""")
 
 
@@ -147,7 +147,7 @@ def test_rating_ride_must_exist(conn):
 
 # ------------------------------------------------ Rule: one payment per ride
 PAYMENT_SQL = """
-    INSERT INTO Payment (Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Processed_At)
+    INSERT INTO Payment (Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Paid_At)
     VALUES (:pm, :r, 20.00, :s, 2.00, '2026-11-01 10:21:00')"""
 
 
@@ -215,7 +215,7 @@ def test_customer_email_and_phone_are_unique(conn, ids, column):
 def test_employee_email_phone_license_are_unique(conn, ids, column):
     values = {"Emp_Email": "dupe.driver@example.test",
               "Phone_Num": "000-555-9998", "License_Number": "TEST-LIC-DUP"}
-    values[column] = run(conn, f"SELECT {column} FROM Employee WHERE Emp_Id = :e",
+    values[column] = run(conn, f"SELECT {column} FROM Employee WHERE Emp_ID = :e",
                          e=ids["drivers"][0]).scalar()
     expect_error(conn, DUPLICATE_KEY, """
         INSERT INTO Employee (Emp_FName, Emp_LName, Emp_Email, Phone_Num, Password_Hash, License_Number)
@@ -224,13 +224,13 @@ def test_employee_email_phone_license_are_unique(conn, ids, column):
 
 def test_license_plate_is_unique(conn, ids):
     expect_error(conn, DUPLICATE_KEY, """
-        INSERT INTO Vehicle (Vin_Number, Emp_Id, Make, Model, License_Plate)
+        INSERT INTO Vehicle (Vin_Number, Emp_ID, Make, Model, License_Plate)
         VALUES ('TESTVIN0000000098', :e, 'X', 'Y', 'TEST-PLT-1')""", e=ids["drivers"][0])
 
 
 def test_vin_is_unique(conn, ids):
     expect_error(conn, DUPLICATE_KEY, """
-        INSERT INTO Vehicle (Vin_Number, Emp_Id, Make, Model, License_Plate)
+        INSERT INTO Vehicle (Vin_Number, Emp_ID, Make, Model, License_Plate)
         VALUES (:v, :e, 'X', 'Y', 'TEST-PLT-NEW')""", v=ids["vins"][0], e=ids["drivers"][1])
 
 
@@ -244,8 +244,8 @@ def test_payment_token_is_unique(conn, ids):
 def test_sample_data_follows_ride_rules(conn):
     bad = run(conn, """
         SELECT Ride_ID FROM Ride
-        WHERE (Ride_Status IN ('Requested','Canceled') AND (Emp_Id IS NOT NULL OR Vin_Number IS NOT NULL))
-           OR (Ride_Status IN ('Accepted','In Progress','Completed') AND (Emp_Id IS NULL OR Vin_Number IS NULL))
+        WHERE (Ride_Status IN ('Requested','Canceled') AND (Emp_ID IS NOT NULL OR Vin_Number IS NOT NULL))
+           OR (Ride_Status IN ('Accepted','In Progress','Completed') AND (Emp_ID IS NULL OR Vin_Number IS NULL))
            OR (Ride_Status = 'Completed') <> (Completed_At IS NOT NULL)
     """).scalars().all()
     assert bad == []
@@ -254,7 +254,7 @@ def test_sample_data_follows_ride_rules(conn):
 def test_sample_rides_use_vehicles_their_driver_owns(conn):
     bad = run(conn, """
         SELECT r.Ride_ID FROM Ride r
-        LEFT JOIN Vehicle v ON v.Vin_Number = r.Vin_Number AND v.Emp_Id = r.Emp_Id
+        LEFT JOIN Vehicle v ON v.Vin_Number = r.Vin_Number AND v.Emp_ID = r.Emp_ID
         WHERE r.Vin_Number IS NOT NULL AND v.Vin_Number IS NULL
     """).scalars().all()
     assert bad == []

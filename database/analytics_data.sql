@@ -409,7 +409,7 @@ INSERT INTO Customer (Cust_ID, Cust_FName, Cust_LName, Cust_Email, Phone_Num, Pa
   (409, 'Keisha', 'Moore', 'keisha.moore409@example.com', '704-555-7498', '$2b$12$genhashcust00409placeholderxxxxxxxxxxxxxxxxxxxxxxxxxx'),
   (410, 'Jordan', 'Garcia', 'jordan.garcia410@example.com', '704-555-3061', '$2b$12$genhashcust00410placeholderxxxxxxxxxxxxxxxxxxxxxxxxxx');
 
-INSERT INTO Employee (Emp_Id, Emp_FName, Emp_LName, Emp_Email, Phone_Num, Password_Hash, License_Number) VALUES
+INSERT INTO Employee (Emp_ID, Emp_FName, Emp_LName, Emp_Email, Phone_Num, Password_Hash, License_Number) VALUES
   (7, 'Isaiah', 'Stewart', 'isaiah.stewart7@example.com', '704-555-4944', '$2b$12$genhashemp00007placeholderxxxxxxxxxxxxxxxxxxxxxxxxxxx', 'NC-G9029351'),
   (8, 'Brianna', 'Garcia', 'brianna.garcia8@example.com', '704-555-1764', '$2b$12$genhashemp00008placeholderxxxxxxxxxxxxxxxxxxxxxxxxxxx', 'NC-G8210767'),
   (9, 'Noah', 'Thomas', 'noah.thomas9@example.com', '980-555-8644', '$2b$12$genhashemp00009placeholderxxxxxxxxxxxxxxxxxxxxxxxxxxx', 'NC-G2335482'),
@@ -456,7 +456,7 @@ INSERT INTO Employee (Emp_Id, Emp_FName, Emp_LName, Emp_Email, Phone_Num, Passwo
   (50, 'Madison', 'Lopez', 'madison.lopez50@example.com', '704-555-9852', '$2b$12$genhashemp00050placeholderxxxxxxxxxxxxxxxxxxxxxxxxxxx', 'NC-G5197905'),
   (51, 'Ava', 'King', 'ava.king51@example.com', '704-555-6607', '$2b$12$genhashemp00051placeholderxxxxxxxxxxxxxxxxxxxxxxxxxxx', 'NC-G4217277');
 
-INSERT INTO Vehicle (Vin_Number, Emp_Id, Make, Model, License_Plate) VALUES
+INSERT INTO Vehicle (Vin_Number, Emp_ID, Make, Model, License_Plate) VALUES
   ('GEN3KC8XW8FXK12RJ', 7, 'Honda', 'Accord', 'NC-GTJ6716'),
   ('GEND829B6NDCALCBC', 8, 'Hyundai', 'Tucson', 'NC-GUD8586'),
   ('GEN5T8SJ642R4BF6K', 9, 'Nissan', 'Rogue', 'NC-GPT1007'),
@@ -1089,7 +1089,7 @@ INSERT INTO Payment_Method (Payment_Method_ID, Cust_ID, Card_Type, Last_Four_Dig
   (583, 410, 'Visa', '2862', 'tok_gen_000583'),
   (584, 410, 'Mastercard', '0089', 'tok_gen_000584');
 
-INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
+INSERT INTO Ride (Ride_ID, Cust_ID, Emp_ID, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
   (26, 299, 7, 'GEN3KC8XW8FXK12RJ', 25.47, 'Ballantyne Village, 14825 Ballantyne Village Way', 'Atrium Health Carolinas Medical Center, 1000 Blythe Blvd', 'Completed', '2026-06-01 05:48:00', '2026-06-01 06:23:00'),
   (27, 257, 26, 'GENRDXK4TLUV98FAS', 27.44, 'Northlake Mall, 6801 Northlake Mall Dr', 'University Place, 8910 JW Clay Blvd', 'Completed', '2026-06-01 07:23:00', '2026-06-01 08:05:00'),
   (28, 332, 40, 'GENBU7ZKW8Z68E80A', 20.06, 'Ballantyne Village, 14825 Ballantyne Village Way', 'Carowinds, 14523 Carowinds Blvd', 'Completed', '2026-06-01 08:06:00', '2026-06-01 08:50:00'),
@@ -1591,7 +1591,7 @@ INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, 
   (524, 97, 22, 'GENT911HJX2C3P633', 16.39, 'Truist Field, 324 S Mint St', 'Charlotte Amtrak Station, 1914 N Tryon St', 'Completed', '2026-06-13 22:28:00', '2026-06-13 22:41:00'),
   (525, 97, NULL, NULL, 17.33, 'Truist Field, 324 S Mint St', 'NoDa Brewing Company, 2921 N Tryon St', 'Canceled', '2026-06-13 22:35:00', NULL);
 
-INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
+INSERT INTO Ride (Ride_ID, Cust_ID, Emp_ID, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
   (526, 375, 22, 'GENT911HJX2C3P633', 12.27, 'Truist Field, 324 S Mint St', 'Optimist Hall, 1115 N Brevard St', 'Completed', '2026-06-13 22:36:00', '2026-06-13 22:49:00'),
   (527, 221, 21, 'GEN1EM4PZUE6ZPWXW', 50.76, 'Truist Field, 324 S Mint St', 'University Place, 8910 JW Clay Blvd', 'Completed', '2026-06-13 22:37:00', '2026-06-13 23:08:00'),
   (528, 337, 32, 'GEN5N43LXXNHU980G', 50.41, 'University Place, 8910 JW Clay Blvd', 'Queens University of Charlotte, 1900 Selwyn Ave', 'Completed', '2026-06-13 22:39:00', '2026-06-13 23:16:00'),
@@ -2093,7 +2093,7 @@ INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, 
   (1024, 159, 36, 'GENYDN5GAFE6TLFLE', 36.26, 'NoDa Brewing Company, 2921 N Tryon St', 'Ballantyne Village, 14825 Ballantyne Village Way', 'Completed', '2026-06-26 15:09:00', '2026-06-26 16:09:00'),
   (1025, 44, 36, 'GENYDN5GAFE6TLFLE', 32.73, 'UNC Charlotte Student Union, 9201 University City Blvd', 'SouthPark Mall, 4400 Sharon Rd', 'Completed', '2026-06-26 15:18:00', '2026-06-26 16:11:00');
 
-INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
+INSERT INTO Ride (Ride_ID, Cust_ID, Emp_ID, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
   (1026, 33, 25, 'GENTZT6YCCLN1YTEA', 35.48, 'Atrium Health Carolinas Medical Center, 1000 Blythe Blvd', 'Concord Mills, 8111 Concord Mills Blvd', 'Completed', '2026-06-26 15:51:00', '2026-06-26 16:50:00'),
   (1027, 111, NULL, NULL, 20.16, 'Optimist Hall, 1115 N Brevard St', 'UNC Charlotte Student Union, 9201 University City Blvd', 'Canceled', '2026-06-26 16:02:00', NULL),
   (1028, 369, 29, 'GENYY8MNS1JXAV548', 27.24, 'Freedom Park, 1900 East Blvd', 'University Place, 8910 JW Clay Blvd', 'Completed', '2026-06-26 16:06:00', '2026-06-26 16:50:00'),
@@ -2595,7 +2595,7 @@ INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, 
   (1524, 289, 21, 'GEN1EM4PZUE6ZPWXW', 37.79, 'Charlotte Douglas International Airport, 5501 Josh Birmingham Pkwy', 'Concord Mills, 8111 Concord Mills Blvd', 'Completed', '2026-07-07 05:22:00', '2026-07-07 06:16:00'),
   (1525, 241, 42, 'GENK5SS71XT4N6KUY', 7.00, 'Atherton Mill, 2000 South Blvd', 'Charlotte Transit Center, 310 E Trade St', 'Completed', '2026-07-07 05:38:00', '2026-07-07 05:48:00');
 
-INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
+INSERT INTO Ride (Ride_ID, Cust_ID, Emp_ID, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
   (1526, 19, 21, 'GEN1EM4PZUE6ZPWXW', 7.00, 'Atrium Health Carolinas Medical Center, 1000 Blythe Blvd', 'Freedom Park, 1900 East Blvd', 'Completed', '2026-07-07 06:21:00', '2026-07-07 06:32:00'),
   (1527, 212, 42, 'GENK5SS71XT4N6KUY', 7.00, 'Charlotte Transit Center, 310 E Trade St', 'Atherton Mill, 2000 South Blvd', 'Completed', '2026-07-07 06:41:00', '2026-07-07 06:53:00'),
   (1528, 179, 30, 'GENM14N0FCK6FFJYP', 25.30, 'Charlotte Transit Center, 310 E Trade St', 'Northlake Mall, 6801 Northlake Mall Dr', 'Completed', '2026-07-07 07:17:00', '2026-07-07 08:09:00'),
@@ -3097,7 +3097,7 @@ INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, 
   (2024, 289, 21, 'GEN1EM4PZUE6ZPWXW', 8.82, 'Bank of America Stadium, 800 S Mint St', 'Queens University of Charlotte, 1900 Selwyn Ave', 'Completed', '2026-07-19 20:06:00', '2026-07-19 20:20:00'),
   (2025, 44, 44, 'GENK4KAJSMKRC53BD', 23.67, 'UNC Charlotte Student Union, 9201 University City Blvd', 'Charlotte Transit Center, 310 E Trade St', 'Completed', '2026-07-19 21:12:00', '2026-07-19 21:53:00');
 
-INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
+INSERT INTO Ride (Ride_ID, Cust_ID, Emp_ID, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
   (2026, 148, 16, 'GENBBSMSM1W585F8L', 7.07, 'Epicentre, 210 E Trade St', 'Plaza Midwood, 1517 Central Ave', 'Completed', '2026-07-19 21:32:00', '2026-07-19 21:46:00'),
   (2027, 179, 20, 'GEN6C8WA0AE4E4D79', 7.00, 'Atherton Mill, 2000 South Blvd', 'Freedom Park, 1900 East Blvd', 'Completed', '2026-07-19 21:34:00', '2026-07-19 21:46:00'),
   (2028, 78, 10, 'GENPHBLPRT41SN351', 8.45, 'Bank of America Stadium, 800 S Mint St', 'Freedom Park, 1900 East Blvd', 'Completed', '2026-07-19 21:48:00', '2026-07-19 22:06:00'),
@@ -3599,7 +3599,7 @@ INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, 
   (2524, 12, 22, 'GENT911HJX2C3P633', 26.74, 'UNC Charlotte Student Union, 9201 University City Blvd', 'SouthPark Mall, 4400 Sharon Rd', 'Completed', '2026-08-01 22:44:00', '2026-08-01 23:20:00'),
   (2525, 44, 19, 'GENY75YSWAE8S9K17', 7.36, 'Plaza Midwood, 1517 Central Ave', 'Novant Health Presbyterian Medical Center, 200 Hawthorne Ln', 'Completed', '2026-08-01 22:44:00', '2026-08-01 22:57:00');
 
-INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
+INSERT INTO Ride (Ride_ID, Cust_ID, Emp_ID, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
   (2526, 44, 21, 'GENTLN9KJL5FZATLD', 8.28, 'Plaza Midwood, 1517 Central Ave', 'Bank of America Stadium, 800 S Mint St', 'Completed', '2026-08-01 22:53:00', '2026-08-01 23:06:00'),
   (2527, 121, 26, 'GENRDXK4TLUV98FAS', 10.60, 'Optimist Hall, 1115 N Brevard St', 'NoDa Brewing Company, 2921 N Tryon St', 'Completed', '2026-08-02 00:05:00', '2026-08-02 00:20:00'),
   (2528, 121, NULL, NULL, 61.49, 'Charlotte Douglas International Airport, 5501 Josh Birmingham Pkwy', 'Ballantyne Village, 14825 Ballantyne Village Way', 'Canceled', '2026-08-02 02:35:00', NULL),
@@ -4101,7 +4101,7 @@ INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, 
   (3024, 17, 16, 'GENBBSMSM1W585F8L', 17.77, 'Charlotte Douglas International Airport, 5501 Josh Birmingham Pkwy', 'Atrium Health Carolinas Medical Center, 1000 Blythe Blvd', 'Completed', '2026-08-13 15:50:00', '2026-08-13 16:19:00'),
   (3025, 196, 24, 'GENKHVR6D9JWVH3PP', 18.85, 'Optimist Hall, 1115 N Brevard St', 'Charlotte Douglas International Airport, 5501 Josh Birmingham Pkwy', 'Completed', '2026-08-13 16:05:00', '2026-08-13 16:39:00');
 
-INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
+INSERT INTO Ride (Ride_ID, Cust_ID, Emp_ID, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
   (3026, 333, 41, 'GENRAVNUVZ9MN1HB5', 19.50, 'University Place, 8910 JW Clay Blvd', 'Optimist Hall, 1115 N Brevard St', 'Completed', '2026-08-13 16:11:00', '2026-08-13 16:45:00'),
   (3027, 393, 29, 'GENYY8MNS1JXAV548', 47.50, 'UNC Charlotte Student Union, 9201 University City Blvd', 'Ballantyne Village, 14825 Ballantyne Village Way', 'Completed', '2026-08-13 16:24:00', '2026-08-13 17:35:00'),
   (3028, 187, 42, 'GENK5SS71XT4N6KUY', 24.64, 'Atherton Mill, 2000 South Blvd', 'Northlake Mall, 6801 Northlake Mall Dr', 'Completed', '2026-08-13 16:29:00', '2026-08-13 17:08:00'),
@@ -4603,7 +4603,7 @@ INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, 
   (3524, 369, 41, 'GENRAVNUVZ9MN1HB5', 43.76, 'Concord Mills, 8111 Concord Mills Blvd', 'Charlotte Douglas International Airport, 5501 Josh Birmingham Pkwy', 'Completed', '2026-08-23 08:36:00', '2026-08-23 09:40:00'),
   (3525, 369, 22, 'GENT911HJX2C3P633', 14.27, 'Charlotte Douglas International Airport, 5501 Josh Birmingham Pkwy', 'Atherton Mill, 2000 South Blvd', 'Completed', '2026-08-23 09:12:00', '2026-08-23 09:39:00');
 
-INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
+INSERT INTO Ride (Ride_ID, Cust_ID, Emp_ID, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
   (3526, 100, 11, 'GENBM6F3EU4E1G1F8', 24.51, 'Freedom Park, 1900 East Blvd', 'University Place, 8910 JW Clay Blvd', 'Completed', '2026-08-23 09:33:00', '2026-08-23 10:10:00'),
   (3527, 143, NULL, NULL, 7.00, 'Camp North End, 1824 Statesville Ave', 'Epicentre, 210 E Trade St', 'Canceled', '2026-08-23 09:39:00', NULL),
   (3528, 369, 30, 'GENM14N0FCK6FFJYP', 7.84, 'Optimist Hall, 1115 N Brevard St', 'Atrium Health Carolinas Medical Center, 1000 Blythe Blvd', 'Completed', '2026-08-23 10:03:00', '2026-08-23 10:21:00'),
@@ -5105,7 +5105,7 @@ INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, 
   (4024, 44, 28, 'GENXC86L5Z75HXKN8', 7.50, 'Optimist Hall, 1115 N Brevard St', 'Atrium Health Carolinas Medical Center, 1000 Blythe Blvd', 'Completed', '2026-09-04 23:30:00', '2026-09-04 23:48:00'),
   (4025, 261, 7, 'GEN3KC8XW8FXK12RJ', 19.91, 'Epicentre, 210 E Trade St', 'UNC Charlotte Student Union, 9201 University City Blvd', 'Completed', '2026-09-04 23:30:00', '2026-09-05 00:00:00');
 
-INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
+INSERT INTO Ride (Ride_ID, Cust_ID, Emp_ID, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
   (4026, 221, 7, 'GEN3KC8XW8FXK12RJ', 7.00, 'Epicentre, 210 E Trade St', 'Charlotte Transit Center, 310 E Trade St', 'Completed', '2026-09-04 23:33:00', '2026-09-04 23:45:00'),
   (4027, 369, 9, 'GEN5T8SJ642R4BF6K', 15.69, 'Romare Bearden Park, 300 S Church St', 'Queens University of Charlotte, 1900 Selwyn Ave', 'Completed', '2026-09-05 00:10:00', '2026-09-05 00:28:00'),
   (4028, 377, 51, 'GENKDVGCJNC96UTPU', 8.26, 'Plaza Midwood, 1517 Central Ave', 'Camp North End, 1824 Statesville Ave', 'Completed', '2026-09-05 00:14:00', '2026-09-05 00:28:00'),
@@ -5607,7 +5607,7 @@ INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, 
   (4524, 17, 24, 'GENKHVR6D9JWVH3PP', 23.07, 'UNC Charlotte Student Union, 9201 University City Blvd', 'Spectrum Center, 333 E Trade St', 'Completed', '2026-09-15 06:52:00', '2026-09-15 07:28:00'),
   (4525, 287, 41, 'GENRAVNUVZ9MN1HB5', 32.06, 'University Place, 8910 JW Clay Blvd', 'Charlotte Douglas International Airport, 5501 Josh Birmingham Pkwy', 'Completed', '2026-09-15 09:09:00', '2026-09-15 09:57:00');
 
-INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
+INSERT INTO Ride (Ride_ID, Cust_ID, Emp_ID, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
   (4526, 171, 46, 'GENJ2RA4BNEJ2KM6W', 17.00, 'NoDa Brewing Company, 2921 N Tryon St', 'UNC Charlotte Student Union, 9201 University City Blvd', 'Completed', '2026-09-15 09:36:00', '2026-09-15 10:04:00'),
   (4527, 21, 7, 'GEN3KC8XW8FXK12RJ', 7.00, 'University Place, 8910 JW Clay Blvd', 'UNC Charlotte Student Union, 9201 University City Blvd', 'Completed', '2026-09-15 09:44:00', '2026-09-15 09:58:00'),
   (4528, 133, 32, 'GEN5N43LXXNHU980G', 7.42, 'Novant Health Presbyterian Medical Center, 200 Hawthorne Ln', 'Queens University of Charlotte, 1900 Selwyn Ave', 'Completed', '2026-09-15 10:42:00', '2026-09-15 10:55:00'),
@@ -6109,7 +6109,7 @@ INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, 
   (5024, 179, 15, 'GENC7VZ2EV47M15VP', 7.00, 'Epicentre, 210 E Trade St', 'Novant Health Presbyterian Medical Center, 200 Hawthorne Ln', 'Completed', '2026-09-25 09:09:00', '2026-09-25 09:24:00'),
   (5025, 341, 24, 'GENKHVR6D9JWVH3PP', 18.64, 'Charlotte Douglas International Airport, 5501 Josh Birmingham Pkwy', 'Central Piedmont Community College, 1201 Elizabeth Ave', 'Completed', '2026-09-25 09:24:00', '2026-09-25 09:56:00');
 
-INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
+INSERT INTO Ride (Ride_ID, Cust_ID, Emp_ID, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
   (5026, 171, 29, 'GENYY8MNS1JXAV548', 36.28, 'Charlotte Douglas International Airport, 5501 Josh Birmingham Pkwy', 'UNC Charlotte Student Union, 9201 University City Blvd', 'Completed', '2026-09-25 09:32:00', '2026-09-25 10:30:00'),
   (5027, 285, 42, 'GENK5SS71XT4N6KUY', 33.54, 'Charlotte Douglas International Airport, 5501 Josh Birmingham Pkwy', 'UNC Charlotte Student Union, 9201 University City Blvd', 'Completed', '2026-09-25 09:54:00', '2026-09-25 10:48:00'),
   (5028, 312, 42, 'GENK5SS71XT4N6KUY', 27.50, 'Atherton Mill, 2000 South Blvd', 'Northlake Mall, 6801 Northlake Mall Dr', 'Completed', '2026-09-25 11:01:00', '2026-09-25 11:46:00'),
@@ -6611,7 +6611,7 @@ INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, 
   (5524, 329, 32, 'GEN5N43LXXNHU980G', 22.69, 'University Place, 8910 JW Clay Blvd', 'Romare Bearden Park, 300 S Church St', 'Completed', '2026-10-04 10:28:00', '2026-10-04 11:04:00'),
   (5525, 17, 46, 'GENJ2RA4BNEJ2KM6W', 13.64, 'Charlotte Douglas International Airport, 5501 Josh Birmingham Pkwy', 'Atherton Mill, 2000 South Blvd', 'Completed', '2026-10-04 10:36:00', '2026-10-04 10:59:00');
 
-INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
+INSERT INTO Ride (Ride_ID, Cust_ID, Emp_ID, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
   (5526, 33, 27, 'GEN04ZJTNX0FWBYX5', 13.67, 'SouthPark Mall, 4400 Sharon Rd', 'Novant Health Presbyterian Medical Center, 200 Hawthorne Ln', 'Completed', '2026-10-04 12:20:00', '2026-10-04 12:43:00'),
   (5527, 97, 48, 'GEN6V87FNMHKHKWEW', 31.60, 'Ballantyne Village, 14825 Ballantyne Village Way', 'Bank of America Stadium, 800 S Mint St', 'Completed', '2026-10-04 13:24:00', '2026-10-04 14:13:00'),
   (5528, 157, 29, 'GENYY8MNS1JXAV548', 7.00, 'Romare Bearden Park, 300 S Church St', 'Optimist Hall, 1115 N Brevard St', 'Completed', '2026-10-04 13:29:00', '2026-10-04 13:44:00'),
@@ -7113,7 +7113,7 @@ INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, 
   (6024, 17, 29, 'GENYY8MNS1JXAV548', 38.26, 'UNC Charlotte Student Union, 9201 University City Blvd', 'Charlotte Douglas International Airport, 5501 Josh Birmingham Pkwy', 'Completed', '2026-10-14 17:23:00', '2026-10-14 18:43:00'),
   (6025, 358, NULL, NULL, 16.05, 'UNC Charlotte Student Union, 9201 University City Blvd', 'Concord Mills, 8111 Concord Mills Blvd', 'Canceled', '2026-10-14 17:27:00', NULL);
 
-INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
+INSERT INTO Ride (Ride_ID, Cust_ID, Emp_ID, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
   (6026, 273, NULL, NULL, 31.29, 'Spectrum Center, 333 E Trade St', 'Charlotte Douglas International Airport, 5501 Josh Birmingham Pkwy', 'Canceled', '2026-10-14 17:40:00', NULL),
   (6027, 221, NULL, NULL, 39.86, 'UNC Charlotte Student Union, 9201 University City Blvd', 'Epicentre, 210 E Trade St', 'Canceled', '2026-10-14 17:47:00', NULL),
   (6028, 13, 30, 'GENM14N0FCK6FFJYP', 29.53, 'Charlotte Douglas International Airport, 5501 Josh Birmingham Pkwy', 'Camp North End, 1824 Statesville Ave', 'Completed', '2026-10-14 17:49:00', '2026-10-14 18:30:00'),
@@ -7615,7 +7615,7 @@ INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, 
   (6524, 111, 24, 'GENKHVR6D9JWVH3PP', 7.00, 'Optimist Hall, 1115 N Brevard St', 'Spectrum Center, 333 E Trade St', 'Completed', '2026-10-24 21:13:00', '2026-10-24 21:22:00'),
   (6525, 117, 12, 'GEN69YW4TL30SN1E7', 12.12, 'Atherton Mill, 2000 South Blvd', 'NoDa Brewing Company, 2921 N Tryon St', 'Completed', '2026-10-24 21:23:00', '2026-10-24 21:45:00');
 
-INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
+INSERT INTO Ride (Ride_ID, Cust_ID, Emp_ID, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
   (6526, 16, 33, 'GENL3HYTZRVTYTCT3', 31.95, 'Charlotte Douglas International Airport, 5501 Josh Birmingham Pkwy', 'UNC Charlotte Student Union, 9201 University City Blvd', 'Completed', '2026-10-24 21:44:00', '2026-10-24 22:32:00'),
   (6527, 313, 43, 'GENTA6D0UFU4TTDSR', 31.23, 'Epicentre, 210 E Trade St', 'Concord Mills, 8111 Concord Mills Blvd', 'Completed', '2026-10-24 21:52:00', '2026-10-24 22:41:00'),
   (6528, 148, 48, 'GEN6V87FNMHKHKWEW', 9.90, 'Optimist Hall, 1115 N Brevard St', 'Freedom Park, 1900 East Blvd', 'Completed', '2026-10-24 21:55:00', '2026-10-24 22:12:00'),
@@ -8117,7 +8117,7 @@ INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, 
   (7024, 341, NULL, NULL, 8.86, 'NoDa Brewing Company, 2921 N Tryon St', 'Epicentre, 210 E Trade St', 'Canceled', '2026-10-31 22:00:00', NULL),
   (7025, 235, 7, 'GEN3KC8XW8FXK12RJ', 14.14, 'Truist Field, 324 S Mint St', 'Charlotte Douglas International Airport, 5501 Josh Birmingham Pkwy', 'Completed', '2026-10-31 22:22:00', '2026-10-31 22:44:00');
 
-INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
+INSERT INTO Ride (Ride_ID, Cust_ID, Emp_ID, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
   (7026, 163, 49, 'GENVRSW2W0PAJ3EHC', 42.10, 'Epicentre, 210 E Trade St', 'Concord Mills, 8111 Concord Mills Blvd', 'Completed', '2026-10-31 22:29:00', '2026-10-31 23:06:00'),
   (7027, 404, 9, 'GEN5T8SJ642R4BF6K', 23.97, 'Central Piedmont Community College, 1201 Elizabeth Ave', 'Charlotte Douglas International Airport, 5501 Josh Birmingham Pkwy', 'Completed', '2026-10-31 22:36:00', '2026-10-31 23:04:00'),
   (7028, 97, NULL, NULL, 29.46, 'Romare Bearden Park, 300 S Church St', 'Charlotte Douglas International Airport, 5501 Josh Birmingham Pkwy', 'Canceled', '2026-10-31 22:45:00', NULL),
@@ -8619,7 +8619,7 @@ INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, 
   (7524, 369, 29, 'GENYY8MNS1JXAV548', 13.16, 'Concord Mills, 8111 Concord Mills Blvd', 'University Place, 8910 JW Clay Blvd', 'Completed', '2026-11-10 20:29:00', '2026-11-10 20:55:00'),
   (7525, 375, 42, 'GENK5SS71XT4N6KUY', 24.02, 'Optimist Hall, 1115 N Brevard St', 'Northlake Mall, 6801 Northlake Mall Dr', 'Completed', '2026-11-10 20:38:00', '2026-11-10 21:21:00');
 
-INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
+INSERT INTO Ride (Ride_ID, Cust_ID, Emp_ID, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
   (7526, 303, 9, 'GEN5T8SJ642R4BF6K', 7.00, 'Epicentre, 210 E Trade St', 'Optimist Hall, 1115 N Brevard St', 'Completed', '2026-11-10 20:52:00', '2026-11-10 21:06:00'),
   (7527, 17, 46, 'GENJ2RA4BNEJ2KM6W', 32.26, 'Northlake Mall, 6801 Northlake Mall Dr', 'Queens University of Charlotte, 1900 Selwyn Ave', 'Completed', '2026-11-10 20:58:00', '2026-11-10 21:48:00'),
   (7528, 358, 39, 'GENCRT7XPJN1C6N76', 7.00, 'Novant Health Presbyterian Medical Center, 200 Hawthorne Ln', 'Bank of America Stadium, 800 S Mint St', 'Completed', '2026-11-10 22:25:00', '2026-11-10 22:37:00'),
@@ -9121,7 +9121,7 @@ INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, 
   (8024, 44, 26, 'GENRDXK4TLUV98FAS', 16.66, 'Charlotte Douglas International Airport, 5501 Josh Birmingham Pkwy', 'Epicentre, 210 E Trade St', 'Completed', '2026-11-19 09:52:00', '2026-11-19 10:22:00'),
   (8025, 265, 45, 'GENV0FDXZTJLY76PG', 7.00, 'Charlotte Transit Center, 310 E Trade St', 'Optimist Hall, 1115 N Brevard St', 'Completed', '2026-11-19 09:56:00', '2026-11-19 10:09:00');
 
-INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
+INSERT INTO Ride (Ride_ID, Cust_ID, Emp_ID, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
   (8026, 176, 13, 'GENU44S5J5AE83GYJ', 7.00, 'Atrium Health Carolinas Medical Center, 1000 Blythe Blvd', 'Epicentre, 210 E Trade St', 'Completed', '2026-11-19 11:15:00', '2026-11-19 11:26:00'),
   (8027, 312, 13, 'GENU44S5J5AE83GYJ', 21.03, 'NoDa Brewing Company, 2921 N Tryon St', 'Charlotte Douglas International Airport, 5501 Josh Birmingham Pkwy', 'Completed', '2026-11-19 11:22:00', '2026-11-19 11:56:00'),
   (8028, 297, 9, 'GEN5T8SJ642R4BF6K', 17.67, 'Charlotte Douglas International Airport, 5501 Josh Birmingham Pkwy', 'Atrium Health Carolinas Medical Center, 1000 Blythe Blvd', 'Completed', '2026-11-19 11:23:00', '2026-11-19 11:55:00'),
@@ -9623,7 +9623,7 @@ INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, 
   (8524, 257, 51, 'GEN947MHNB3LA5X39', 7.00, 'Plaza Midwood, 1517 Central Ave', 'Novant Health Presbyterian Medical Center, 200 Hawthorne Ln', 'Completed', '2026-11-27 19:36:00', '2026-11-27 19:48:00'),
   (8525, 156, 28, 'GENXC86L5Z75HXKN8', 31.50, 'Charlotte Douglas International Airport, 5501 Josh Birmingham Pkwy', 'Ballantyne Village, 14825 Ballantyne Village Way', 'Completed', '2026-11-27 20:05:00', '2026-11-27 20:52:00');
 
-INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
+INSERT INTO Ride (Ride_ID, Cust_ID, Emp_ID, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
   (8526, 303, 29, 'GENYY8MNS1JXAV548', 16.07, 'NoDa Brewing Company, 2921 N Tryon St', 'UNC Charlotte Student Union, 9201 University City Blvd', 'Completed', '2026-11-27 20:12:00', '2026-11-27 20:40:00'),
   (8527, 68, 33, 'GENL3HYTZRVTYTCT3', 7.00, 'Atrium Health Carolinas Medical Center, 1000 Blythe Blvd', 'Spectrum Center, 333 E Trade St', 'Completed', '2026-11-27 20:13:00', '2026-11-27 20:27:00'),
   (8528, 33, 18, 'GEN5GHA5JKLK708ZE', 7.00, 'Novant Health Presbyterian Medical Center, 200 Hawthorne Ln', 'Spectrum Center, 333 E Trade St', 'Completed', '2026-11-27 20:37:00', '2026-11-27 20:50:00'),
@@ -10125,7 +10125,7 @@ INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, 
   (9024, 315, 23, 'GENWCF8SUW2R7KD4R', 7.00, 'Atrium Health Carolinas Medical Center, 1000 Blythe Blvd', 'Epicentre, 210 E Trade St', 'Completed', '2026-12-05 19:53:00', '2026-12-05 20:09:00'),
   (9025, 358, 45, 'GENLZV6KF7W9G1RGX', 33.33, 'Charlotte Transit Center, 310 E Trade St', 'Ballantyne Village, 14825 Ballantyne Village Way', 'Completed', '2026-12-05 19:58:00', '2026-12-05 20:53:00');
 
-INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
+INSERT INTO Ride (Ride_ID, Cust_ID, Emp_ID, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
   (9026, 175, 35, 'GENZM2V947NUKAGG0', 35.91, 'UNC Charlotte Student Union, 9201 University City Blvd', 'Charlotte Douglas International Airport, 5501 Josh Birmingham Pkwy', 'Completed', '2026-12-05 20:01:00', '2026-12-05 21:00:00'),
   (9027, 272, 51, 'GENKDVGCJNC96UTPU', 21.19, 'UNC Charlotte Student Union, 9201 University City Blvd', 'Central Piedmont Community College, 1201 Elizabeth Ave', 'Completed', '2026-12-05 20:01:00', '2026-12-05 20:36:00'),
   (9028, 262, 7, 'GENU1NHLY78B2Z5GV', 22.06, 'NoDa Brewing Company, 2921 N Tryon St', 'Charlotte Douglas International Airport, 5501 Josh Birmingham Pkwy', 'Completed', '2026-12-05 20:13:00', '2026-12-05 20:48:00'),
@@ -16012,7 +16012,7 @@ INSERT INTO Rating (Rating_ID, Ride_ID, Score) VALUES
   (5789, 9108, 5),
   (5790, 9109, 4);
 
-INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Processed_At) VALUES
+INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Paid_At) VALUES
   (19, 426, 26, 25.47, 'Completed', NULL, '2026-06-01 06:24:36'),
   (20, 377, 27, 27.44, 'Completed', 4.12, '2026-06-01 08:06:22'),
   (21, 470, 28, 20.06, 'Refunded', NULL, '2026-06-01 08:51:40'),
@@ -16514,7 +16514,7 @@ INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Sta
   (517, 231, 583, 23.13, 'Completed', 1.00, '2026-06-15 10:28:02'),
   (518, 377, 584, 30.74, 'Completed', NULL, '2026-06-15 11:00:57');
 
-INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Processed_At) VALUES
+INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Paid_At) VALUES
   (519, 207, 585, 22.46, 'Completed', 3.37, '2026-06-15 11:04:43'),
   (520, 500, 586, 60.61, 'Completed', NULL, '2026-06-15 12:22:05'),
   (521, 148, 587, 7.00, 'Completed', NULL, '2026-06-15 11:51:17'),
@@ -17016,7 +17016,7 @@ INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Sta
   (1017, 317, 1142, 9.87, 'Refunded', NULL, '2026-06-29 07:23:04'),
   (1018, 63, 1143, 7.00, 'Completed', NULL, '2026-06-29 07:36:47');
 
-INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Processed_At) VALUES
+INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Paid_At) VALUES
   (1019, 62, 1144, 15.38, 'Completed', NULL, '2026-06-29 07:54:04'),
   (1020, 414, 1145, 24.46, 'Completed', NULL, '2026-06-29 08:17:25'),
   (1021, 377, 1146, 37.70, 'Completed', NULL, '2026-06-29 08:50:14'),
@@ -17518,7 +17518,7 @@ INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Sta
   (1517, 163, 1691, 32.85, 'Completed', 6.57, '2026-07-12 01:10:51'),
   (1518, 441, 1692, 8.93, 'Completed', NULL, '2026-07-12 01:06:06');
 
-INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Processed_At) VALUES
+INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Paid_At) VALUES
   (1519, 453, 1693, 17.48, 'Completed', 2.62, '2026-07-12 01:26:52'),
   (1520, 245, 1694, 21.74, 'Completed', NULL, '2026-07-12 02:23:59'),
   (1521, 62, 1695, 34.99, 'Completed', 5.00, '2026-07-12 02:32:11'),
@@ -18020,7 +18020,7 @@ INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Sta
   (2017, 409, 2221, 23.44, 'Completed', NULL, '2026-07-24 23:00:06'),
   (2018, 476, 2222, 19.30, 'Completed', NULL, '2026-07-24 23:13:33');
 
-INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Processed_At) VALUES
+INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Paid_At) VALUES
   (2019, 230, 2223, 8.78, 'Completed', NULL, '2026-07-25 00:10:51'),
   (2020, 499, 2224, 8.61, 'Completed', 2.00, '2026-07-25 00:17:33'),
   (2021, 124, 2226, 28.54, 'Completed', NULL, '2026-07-25 00:33:35'),
@@ -18522,7 +18522,7 @@ INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Sta
   (2517, 138, 2779, 32.59, 'Completed', NULL, '2026-08-08 15:52:29'),
   (2518, 557, 2780, 7.00, 'Completed', NULL, '2026-08-08 15:30:19');
 
-INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Processed_At) VALUES
+INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Paid_At) VALUES
   (2519, 495, 2781, 9.18, 'Failed', NULL, '2026-08-08 16:15:32'),
   (2520, 88, 2782, 19.98, 'Completed', 4.00, '2026-08-08 16:41:38'),
   (2521, 157, 2783, 22.43, 'Completed', 4.49, '2026-08-08 16:48:57'),
@@ -19024,7 +19024,7 @@ INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Sta
   (3017, 318, 3326, 7.00, 'Completed', 1.05, '2026-08-21 00:27:49'),
   (3018, 163, 3327, 7.00, 'Completed', NULL, '2026-08-21 05:37:47');
 
-INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Processed_At) VALUES
+INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Paid_At) VALUES
   (3019, 44, 3328, 34.70, 'Completed', NULL, '2026-08-21 07:54:47'),
   (3020, 44, 3330, 15.89, 'Completed', NULL, '2026-08-21 08:48:51'),
   (3021, 451, 3331, 32.64, 'Completed', 5.88, '2026-08-21 09:07:45'),
@@ -19526,7 +19526,7 @@ INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Sta
   (3517, 395, 3893, 7.00, 'Completed', 2.00, '2026-09-02 01:06:36'),
   (3518, 411, 3894, 7.00, 'Completed', 1.40, '2026-09-02 01:27:14');
 
-INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Processed_At) VALUES
+INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Paid_At) VALUES
   (3519, 220, 3895, 25.82, 'Completed', 3.00, '2026-09-02 06:51:04'),
   (3520, 43, 3896, 18.01, 'Completed', 1.80, '2026-09-02 06:47:06'),
   (3521, 496, 3897, 47.13, 'Completed', NULL, '2026-09-02 09:09:15'),
@@ -20028,7 +20028,7 @@ INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Sta
   (4017, 50, 4436, 13.47, 'Completed', 2.02, '2026-09-13 16:36:39'),
   (4018, 476, 4437, 9.80, 'Completed', NULL, '2026-09-13 16:35:09');
 
-INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Processed_At) VALUES
+INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Paid_At) VALUES
   (4019, 146, 4439, 25.10, 'Completed', NULL, '2026-09-13 16:52:01'),
   (4020, 318, 4440, 41.50, 'Completed', 2.00, '2026-09-13 17:08:45'),
   (4021, 390, 4441, 23.68, 'Completed', NULL, '2026-09-13 17:00:04'),
@@ -20530,7 +20530,7 @@ INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Sta
   (4517, 202, 4993, 9.94, 'Completed', NULL, '2026-09-24 12:59:40'),
   (4518, 57, 4994, 20.26, 'Completed', NULL, '2026-09-24 14:22:03');
 
-INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Processed_At) VALUES
+INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Paid_At) VALUES
   (4519, 47, 4995, 21.23, 'Completed', 5.00, '2026-09-24 14:40:31'),
   (4520, 62, 4996, 8.93, 'Completed', NULL, '2026-09-24 14:37:26'),
   (4521, 24, 4997, 9.52, 'Completed', NULL, '2026-09-24 16:53:43'),
@@ -21032,7 +21032,7 @@ INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Sta
   (5017, 193, 5535, 29.39, 'Completed', NULL, '2026-10-04 16:59:27'),
   (5018, 395, 5537, 34.66, 'Failed', NULL, '2026-10-04 18:04:04');
 
-INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Processed_At) VALUES
+INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Paid_At) VALUES
   (5019, 178, 5538, 16.96, 'Refunded', NULL, '2026-10-04 17:53:34'),
   (5020, 348, 5539, 19.58, 'Completed', 3.52, '2026-10-04 18:36:07'),
   (5021, 310, 5540, 17.84, 'Completed', NULL, '2026-10-04 18:45:57'),
@@ -21534,7 +21534,7 @@ INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Sta
   (5517, 430, 6095, 19.89, 'Refunded', NULL, '2026-10-16 08:00:41'),
   (5518, 125, 6097, 7.00, 'Completed', 1.00, '2026-10-16 07:39:47');
 
-INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Processed_At) VALUES
+INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Paid_At) VALUES
   (5519, 377, 6098, 7.00, 'Completed', 1.40, '2026-10-16 07:39:22'),
   (5520, 529, 6099, 12.10, 'Completed', 1.82, '2026-10-16 07:54:08'),
   (5521, 226, 6100, 20.96, 'Completed', 1.00, '2026-10-16 08:29:18'),
@@ -22036,7 +22036,7 @@ INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Sta
   (6017, 55, 6649, 39.62, 'Completed', NULL, '2026-10-25 17:19:31'),
   (6018, 433, 6650, 24.36, 'Completed', 6.09, '2026-10-25 17:10:49');
 
-INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Processed_At) VALUES
+INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Paid_At) VALUES
   (6019, 298, 6651, 7.00, 'Completed', NULL, '2026-10-25 16:59:04'),
   (6020, 157, 6652, 17.09, 'Completed', NULL, '2026-10-25 17:00:45'),
   (6021, 535, 6653, 28.07, 'Completed', 3.00, '2026-10-25 17:08:39'),
@@ -22538,7 +22538,7 @@ INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Sta
   (6517, 463, 7210, 28.33, 'Completed', 5.67, '2026-11-05 15:11:22'),
   (6518, 479, 7211, 8.78, 'Completed', NULL, '2026-11-05 14:51:42');
 
-INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Processed_At) VALUES
+INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Paid_At) VALUES
   (6519, 24, 7213, 7.00, 'Completed', NULL, '2026-11-05 16:53:46'),
   (6520, 561, 7214, 19.26, 'Completed', 5.00, '2026-11-05 17:27:36'),
   (6521, 516, 7215, 7.00, 'Completed', 1.40, '2026-11-05 17:12:00'),
@@ -23040,7 +23040,7 @@ INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Sta
   (7017, 500, 7751, 9.01, 'Completed', NULL, '2026-11-14 22:11:34'),
   (7018, 125, 7752, 8.09, 'Completed', NULL, '2026-11-14 22:12:53');
 
-INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Processed_At) VALUES
+INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Paid_At) VALUES
   (7019, 435, 7753, 20.52, 'Completed', NULL, '2026-11-14 22:25:37'),
   (7020, 240, 7754, 11.03, 'Completed', 2.21, '2026-11-14 22:21:09'),
   (7021, 341, 7756, 20.46, 'Completed', NULL, '2026-11-14 22:28:55'),
@@ -23542,7 +23542,7 @@ INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Sta
   (7517, 509, 8311, 42.77, 'Completed', 1.00, '2026-11-23 00:00:35'),
   (7518, 433, 8312, 21.40, 'Completed', NULL, '2026-11-23 00:26:39');
 
-INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Processed_At) VALUES
+INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Paid_At) VALUES
   (7519, 155, 8313, 21.03, 'Completed', 4.21, '2026-11-23 00:58:08'),
   (7520, 528, 8314, 7.00, 'Completed', 3.00, '2026-11-23 00:49:06'),
   (7521, 246, 8315, 19.79, 'Completed', NULL, '2026-11-23 06:04:56'),
@@ -24044,7 +24044,7 @@ INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Sta
   (8017, 28, 8863, 29.92, 'Completed', NULL, '2026-12-03 09:16:10'),
   (8018, 502, 8864, 30.53, 'Failed', NULL, '2026-12-03 09:52:08');
 
-INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Processed_At) VALUES
+INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Paid_At) VALUES
   (8019, 502, 8865, 19.12, 'Completed', 1.00, '2026-12-03 09:42:36'),
   (8020, 195, 8866, 9.23, 'Completed', 2.00, '2026-12-03 09:40:37'),
   (8021, 462, 8867, 19.32, 'Completed', NULL, '2026-12-03 10:21:15'),

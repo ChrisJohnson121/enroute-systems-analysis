@@ -17,7 +17,7 @@ INSERT INTO Customer (Cust_ID, Cust_FName, Cust_LName, Cust_Email, Phone_Num, Pa
   (9, 'Sofia', 'Alvarez', 'sofia.alvarez@example.com', '704-555-0109', '$2b$12$samplehashcustomer09placeholderxxxxxxxxxxxxxxxxxxxxxx'),
   (10, 'Ethan', 'Carter', 'ethan.carter@example.com', '704-555-0110', '$2b$12$samplehashcustomer10placeholderxxxxxxxxxxxxxxxxxxxxxx');
 
-INSERT INTO Employee (Emp_Id, Emp_FName, Emp_LName, Emp_Email, Phone_Num, Password_Hash, License_Number) VALUES
+INSERT INTO Employee (Emp_ID, Emp_FName, Emp_LName, Emp_Email, Phone_Num, Password_Hash, License_Number) VALUES
   (1, 'Darnell', 'Washington', 'darnell.washington@enroute.example', '704-555-0201', '$2b$12$samplehashemployee01placeholderxxxxxxxxxxxxxxxxxxxxxx', 'NC-D1048823'),
   (2, 'Priya', 'Raman', 'priya.raman@enroute.example', '704-555-0202', '$2b$12$samplehashemployee02placeholderxxxxxxxxxxxxxxxxxxxxxx', 'NC-D2057714'),
   (3, 'Kevin', 'O''Brien', 'kevin.obrien@enroute.example', '980-555-0203', '$2b$12$samplehashemployee03placeholderxxxxxxxxxxxxxxxxxxxxxx', 'NC-D3069105'),
@@ -25,7 +25,7 @@ INSERT INTO Employee (Emp_Id, Emp_FName, Emp_LName, Emp_Email, Phone_Num, Passwo
   (5, 'Samuel', 'Greene', 'samuel.greene@enroute.example', '704-555-0205', '$2b$12$samplehashemployee05placeholderxxxxxxxxxxxxxxxxxxxxxx', 'NC-D5083347'),
   (6, 'Rachel', 'Lin', 'rachel.lin@enroute.example', '704-555-0206', '$2b$12$samplehashemployee06placeholderxxxxxxxxxxxxxxxxxxxxxx', 'NC-D6095458');
 
-INSERT INTO Vehicle (Vin_Number, Emp_Id, Make, Model, License_Plate) VALUES
+INSERT INTO Vehicle (Vin_Number, Emp_ID, Make, Model, License_Plate) VALUES
   ('1HGCV1F30NA102345', 1, 'Honda', 'Accord', 'NC-JKR4821'),
   ('3N1AB8CV5PY607890', 1, 'Nissan', 'Sentra', 'NC-PLM2290'),
   ('4T1G11AK5PU203456', 2, 'Toyota', 'Camry', 'NC-HTV7315'),
@@ -48,7 +48,7 @@ INSERT INTO Payment_Method (Payment_Method_ID, Cust_ID, Card_Type, Last_Four_Dig
   (11, 9, 'Visa', '6011', 'tok_test_011_cust09'),
   (12, 9, 'American Express', '8431', 'tok_test_012_cust09');
 
-INSERT INTO Ride (Ride_ID, Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
+INSERT INTO Ride (Ride_ID, Cust_ID, Emp_ID, Vin_Number, Fare, Pick_Up_Location, Drop_Off_Location, Ride_Status, Requested_At, Completed_At) VALUES
   (1, 1, 1, '1HGCV1F30NA102345', 18.75, 'UNC Charlotte Student Union, 9201 University City Blvd', 'NoDa Brewing Company, 2921 N Tryon St', 'Completed', '2026-10-02 08:15:00', '2026-10-02 08:37:00'),
   (2, 2, 2, '4T1G11AK5PU203456', 42.10, 'Charlotte Douglas International Airport, 5501 Josh Birmingham Pkwy', 'UNC Charlotte Student Union, 9201 University City Blvd', 'Completed', '2026-10-03 17:40:00', '2026-10-03 18:14:00'),
   (3, 3, 3, '5YJ3E1EA7PF304567', 15.20, 'Optimist Hall, 1115 N Brevard St', 'Spectrum Center, 333 E Trade St', 'Completed', '2026-10-05 19:05:00', '2026-10-05 19:17:00'),
@@ -92,7 +92,7 @@ INSERT INTO Rating (Rating_ID, Ride_ID, Score) VALUES
   (14, 19, 5),
   (15, 20, 3);
 
-INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Processed_At) VALUES  (1, 1, 1, 18.75, 'Completed', 3.00, '2026-10-02 08:38:00'),
+INSERT INTO Payment (Payment_ID, Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Paid_At) VALUES  (1, 1, 1, 18.75, 'Completed', 3.00, '2026-10-02 08:38:00'),
   (2, 3, 2, 42.10, 'Completed', 8.00, '2026-10-03 18:15:00'),
   (3, 4, 3, 15.20, 'Completed', NULL, '2026-10-05 19:18:00'),
   (4, 5, 4, 24.60, 'Completed', 2.50, '2026-10-08 12:52:00'),

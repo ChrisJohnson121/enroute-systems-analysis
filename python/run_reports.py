@@ -26,25 +26,25 @@ REPORTS_DIR = PROJECT_DIR / "reports"
 LOG_FILE = REPORTS_DIR / "report_log.txt"
 
 RIDES_SQL = text("""
-    select r.Ride_ID,
+    SELECT r.Ride_ID,
            r.Requested_At,
            r.Ride_Status,
            r.Fare,
            r.Cust_ID,
            CONCAT(c.Cust_FName, ' ', c.Cust_LName) AS customer,
-           r.Emp_Id,
+           r.Emp_ID,
            CONCAT(e.Emp_FName, ' ', e.Emp_LName)   AS driver,
            p.Tip,
            p.Payment_Status,
            p.Amount,
            rt.Score
-    from Ride AS r
-    join Customer AS c      ON c.Cust_ID = r.Cust_ID
-    left join Employee AS e ON e.Emp_Id  = r.Emp_Id
-    left join Payment AS p  ON p.Ride_ID = r.Ride_ID
-    left join Rating AS rt  ON rt.Ride_ID = r.Ride_ID
-    where r.Requested_At >= :start and r.Requested_At < :end
-    order by r.Ride_ID
+    FROM Ride AS r
+    JOIN Customer AS c      ON c.Cust_ID = r.Cust_ID
+    LEFT JOIN Employee AS e ON e.Emp_ID  = r.Emp_ID
+    LEFT JOIN Payment AS p  ON p.Ride_ID = r.Ride_ID
+    LEFT JOIN Rating AS rt  ON rt.Ride_ID = r.Ride_ID
+    WHERE r.Requested_At >= :start AND r.Requested_At < :end
+    ORDER BY r.Ride_ID
 """)
 
 
@@ -140,15 +140,15 @@ def summary_table(this_week, last_week, quarter_to_date):
 # ---- detail sheets -----------------------------------------------------
 
 NEW_CUSTOMERS_SQL = text("""
-    select c.Cust_ID,
+    SELECT c.Cust_ID,
            CONCAT(c.Cust_FName, ' ', c.Cust_LName) AS Customer,
            c.Cust_Email                           AS Email,
            MIN(r.Requested_At)                    AS `First ride`
-    from Customer AS c
-    join Ride AS r ON r.Cust_ID = c.Cust_ID
-    group by c.Cust_ID, Customer, Email
-    having `First ride` >= :start and `First ride` < :end
-    order by `First ride`
+    FROM Customer AS c
+    JOIN Ride AS r ON r.Cust_ID = c.Cust_ID
+    GROUP BY c.Cust_ID, Customer, Email
+    HAVING `First ride` >= :start AND `First ride` < :end
+    ORDER BY `First ride`
 """)
 
 
@@ -174,14 +174,14 @@ def top_drivers(rides, n=10):
     """Drivers ranked by completed rides, then revenue."""
     done = rides[rides["Ride_Status"] == "Completed"]
     top = (done.assign(_paid=paid(done, "Amount"))
-               .groupby(["Emp_Id", "driver"])
+               .groupby(["Emp_ID", "driver"])
                .agg(**{"Completed rides": ("Ride_ID", "size"),
                        "Revenue": ("_paid", "sum"),
                        "Average rating": ("Score", "mean")})
                .reset_index()
                .rename(columns={"driver": "Driver"})
                .sort_values(["Completed rides", "Revenue"], ascending=False))
-    return top.drop(columns="Emp_Id").head(n).reset_index(drop=True)
+    return top.drop(columns="Emp_ID").head(n).reset_index(drop=True)
 
 
 def top_customers(rides, n=10):

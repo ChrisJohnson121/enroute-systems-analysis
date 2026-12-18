@@ -19,7 +19,7 @@ def add_ride(conn, ids, requested_at, status="Completed", fare=20.00, cust=None)
     """Insert a ride for the test customer (or `cust`) by test driver 1."""
     driver = status in ("Accepted", "In Progress", "Completed")
     return run(conn, """
-        INSERT INTO Ride (Cust_ID, Emp_Id, Vin_Number, Fare, Pick_Up_Location,
+        INSERT INTO Ride (Cust_ID, Emp_ID, Vin_Number, Fare, Pick_Up_Location,
                           Drop_Off_Location, Ride_Status, Requested_At, Completed_At)
         VALUES (:c, :e, :v, :fare, 'A', 'B', :s, :req, :done)
     """, c=cust or ids["cust"],
@@ -58,7 +58,7 @@ def test_load_rides_window(conn, ids):
     first = add_ride(conn, ids, "2030-01-07 00:00:00")    # Monday, first second
     last = add_ride(conn, ids, "2030-01-13 23:59:00")     # Sunday night
     add_ride(conn, ids, "2030-01-14 00:00:00")            # next Monday: excluded
-    run(conn, """INSERT INTO Payment (Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Processed_At)
+    run(conn, """INSERT INTO Payment (Payment_Method_ID, Ride_ID, Amount, Payment_Status, Tip, Paid_At)
                  VALUES (:pm, :r, 20.00, 'Completed', 3.00, '2030-01-07 00:30:00')""",
         pm=ids["pm"], r=first)
     run(conn, "INSERT INTO Rating (Ride_ID, Score) VALUES (:r, 5)", r=first)
@@ -80,7 +80,7 @@ def test_load_rides_window(conn, ids):
 # ---- summary metrics ---------------------------------------------------
 
 COLUMNS = ["Ride_ID", "Requested_At", "Ride_Status", "Fare", "Cust_ID", "customer",
-           "Emp_Id", "driver", "Tip", "Score", "Payment_Status", "Amount"]
+           "Emp_ID", "driver", "Tip", "Score", "Payment_Status", "Amount"]
 
 
 def frame(rows):
@@ -93,7 +93,7 @@ def frame(rows):
         payment = row[7] if len(row) > 7 else ("Completed" if status == "Completed" else None)
         data.append({"Ride_ID": i, "Requested_At": pd.Timestamp(when), "Ride_Status": status,
                      "Fare": fare, "Cust_ID": hash(customer) % 1000, "customer": customer,
-                     "Emp_Id": None if driver is None else hash(driver) % 1000,
+                     "Emp_ID": None if driver is None else hash(driver) % 1000,
                      "driver": driver, "Tip": tip, "Score": score,
                      "Payment_Status": payment, "Amount": fare if payment else None})
     return pd.DataFrame(data, columns=COLUMNS).astype(

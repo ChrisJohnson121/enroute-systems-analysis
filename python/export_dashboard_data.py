@@ -14,7 +14,7 @@ from run_reports import make_engine
 OUT = Path(__file__).resolve().parents[1] / "dashboard" / "data"
 
 RIDES_SQL = """
-SELECT r.Ride_ID, r.Cust_ID, r.Emp_Id, r.Requested_At, r.Ride_Status, r.Fare,
+SELECT r.Ride_ID, r.Cust_ID, r.Emp_ID, r.Requested_At, r.Ride_Status, r.Fare,
        CASE WHEN p.Payment_Status = 'Completed' THEN p.Amount END AS Paid_Amount,
        rt.Score
 FROM Ride AS r
@@ -24,9 +24,9 @@ ORDER BY r.Ride_ID
 """
 
 DRIVERS_SQL = """
-SELECT Emp_Id, CONCAT(Emp_FName, ' ', Emp_LName) AS Driver
+SELECT Emp_ID, CONCAT(Emp_FName, ' ', Emp_LName) AS Driver
 FROM Employee
-ORDER BY Emp_Id
+ORDER BY Emp_ID
 """
 
 
@@ -56,7 +56,7 @@ def main():
         drivers = pd.read_sql(text(DRIVERS_SQL), conn)
 
     requested = pd.to_datetime(rides.pop("Requested_At"))
-    rides["Emp_Id"] = rides["Emp_Id"].astype("Int64")
+    rides["Emp_ID"] = rides["Emp_ID"].astype("Int64")
     rides["Score"] = rides["Score"].astype("Int64")
     rides["Ride_Date"] = requested.dt.strftime("%Y-%m-%d")
     rides["Hour_Num"] = requested.dt.hour

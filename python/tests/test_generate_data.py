@@ -38,7 +38,7 @@ def test_fare_formula():
 
 def test_ids_start_after_sample_data(data):
     assert min(r["Cust_ID"] for r in data["customer"]) == 11
-    assert min(r["Emp_Id"] for r in data["employee"]) == 7
+    assert min(r["Emp_ID"] for r in data["employee"]) == 7
     assert min(r["Payment_Method_ID"] for r in data["payment_method"]) == 13
     assert min(r["Ride_ID"] for r in data["ride"]) == 26
     assert min(r["Rating_ID"] for r in data["rating"]) == 16
@@ -46,13 +46,13 @@ def test_ids_start_after_sample_data(data):
 
 
 def test_rows_satisfy_schema_rules(data):
-    pairs = {(v["Vin_Number"], v["Emp_Id"]) for v in data["vehicle"]}
-    emp_ids = {e["Emp_Id"] for e in data["employee"]}
+    pairs = {(v["Vin_Number"], v["Emp_ID"]) for v in data["vehicle"]}
+    emp_ids = {e["Emp_ID"] for e in data["employee"]}
     cust_ids = {c["Cust_ID"] for c in data["customer"]}
     card_owner = {p["Payment_Method_ID"]: p["Cust_ID"] for p in data["payment_method"]}
     rides = {r["Ride_ID"]: r for r in data["ride"]}
 
-    assert all(v["Emp_Id"] in emp_ids and len(v["Vin_Number"]) == 17 for v in data["vehicle"])
+    assert all(v["Emp_ID"] in emp_ids and len(v["Vin_Number"]) == 17 for v in data["vehicle"])
     assert all(p["Cust_ID"] in cust_ids for p in data["payment_method"])
     assert all(re.fullmatch(r"[0-9]{4}", p["Last_Four_Digits"]) for p in data["payment_method"])
 
@@ -60,9 +60,9 @@ def test_rows_satisfy_schema_rules(data):
         assert r["Cust_ID"] in cust_ids
         assert START <= r["Requested_At"] <= END
         if r["Ride_Status"] in ("Requested", "Canceled"):
-            assert r["Emp_Id"] is None and r["Vin_Number"] is None
+            assert r["Emp_ID"] is None and r["Vin_Number"] is None
         else:
-            assert (r["Vin_Number"], r["Emp_Id"]) in pairs
+            assert (r["Vin_Number"], r["Emp_ID"]) in pairs
         if r["Ride_Status"] == "Completed":
             assert r["Requested_At"] < r["Completed_At"] <= END
         else:
@@ -77,7 +77,7 @@ def test_rows_satisfy_schema_rules(data):
         assert ride["Ride_Status"] == "Completed"
         assert card_owner[p["Payment_Method_ID"]] == ride["Cust_ID"]
         assert p["Amount"] == ride["Fare"]
-        assert ride["Completed_At"] < p["Processed_At"]
+        assert ride["Completed_At"] < p["Paid_At"]
         assert p["Payment_Status"] in ("Pending", "Completed", "Refunded", "Failed")
     completed = [r for r in data["ride"] if r["Ride_Status"] == "Completed"]
     assert all(paid[r["Ride_ID"]] == 1 for r in completed)

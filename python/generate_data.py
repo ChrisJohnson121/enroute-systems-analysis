@@ -201,7 +201,7 @@ def build_dataset(seed: int = SEED) -> dict:
     licence = _Unique(rng, lambda r: f"NC-G{r.randint(1000000, 9999999)}")
     employees, drivers = [], []
     for n, first, last, email, phone, pw in _people(rng, N_DRIVERS, FIRST_ID["employee"], "emp"):
-        employees.append({"Emp_Id": n, "Emp_FName": first, "Emp_LName": last, "Emp_Email": email,
+        employees.append({"Emp_ID": n, "Emp_FName": first, "Emp_LName": last, "Emp_Email": email,
                           "Phone_Num": phone, "Password_Hash": pw, "License_Number": licence()})
         full_time = rng.random() < 0.4
         quality = 3.8 if rng.random() < 0.1 else min(4.95, rng.gauss(4.65, 0.15))
@@ -217,7 +217,7 @@ def build_dataset(seed: int = SEED) -> dict:
     for d in drivers + rng.sample(drivers, N_SECOND_CARS):
         make, model = rng.choices(makes, car_w)[0]
         v = vin()
-        vehicles.append({"Vin_Number": v, "Emp_Id": d["id"], "Make": make, "Model": model,
+        vehicles.append({"Vin_Number": v, "Emp_ID": d["id"], "Make": make, "Model": model,
                          "License_Plate": plate()})
         d["cars"].append(v)
 
@@ -291,7 +291,7 @@ def build_dataset(seed: int = SEED) -> dict:
         if done_at <= when:
             done_at = when + timedelta(minutes=1)
 
-        ride = {"Ride_ID": ride_id, "Cust_ID": cust["id"], "Emp_Id": None, "Vin_Number": None,
+        ride = {"Ride_ID": ride_id, "Cust_ID": cust["id"], "Emp_ID": None, "Vin_Number": None,
                 "Fare": price, "Pick_Up_Location": pick[0], "Drop_Off_Location": drop[0],
                 "Ride_Status": "Completed", "Requested_At": when, "Completed_At": None}
 
@@ -301,7 +301,7 @@ def build_dataset(seed: int = SEED) -> dict:
             ride["Ride_Status"] = "Requested"
         else:
             driver = _pick_driver(rng, drivers, when)
-            ride["Emp_Id"] = driver["id"]
+            ride["Emp_ID"] = driver["id"]
             ride["Vin_Number"] = driver["cars"][0] if rng.random() < 0.8 else rng.choice(driver["cars"])
             if NOW < picked_up_at:
                 ride["Ride_Status"] = "Accepted"
@@ -364,7 +364,7 @@ def _rate(rng, driver, drive_min):
 
 def _payment(rng, pay_id, ride, cards, score, late, drop):
     card = cards[0] if rng.random() < 0.8 or len(cards) == 1 else rng.choice(cards[1:])
-    processed = ride["Completed_At"] + timedelta(seconds=rng.randint(30, 120))
+    paid_at = ride["Completed_At"] + timedelta(seconds=rng.randint(30, 120))
     if NOW - ride["Completed_At"] < timedelta(minutes=10):
         status = "Pending"
     else:
@@ -381,7 +381,7 @@ def _payment(rng, pay_id, ride, cards, score, late, drop):
             tip = money(fare_f * rng.choice([0.10, 0.15, 0.15, 0.18, 0.20, 0.20, 0.25])
                         if rng.random() < 0.7 else rng.choice([1, 2, 2, 3, 5]))
     return {"Payment_ID": pay_id, "Payment_Method_ID": card, "Ride_ID": ride["Ride_ID"],
-            "Amount": ride["Fare"], "Payment_Status": status, "Tip": tip, "Processed_At": processed}
+            "Amount": ride["Fare"], "Payment_Status": status, "Tip": tip, "Paid_At": paid_at}
 
 
 # --- SQL output -------------------------------------------------------------------
