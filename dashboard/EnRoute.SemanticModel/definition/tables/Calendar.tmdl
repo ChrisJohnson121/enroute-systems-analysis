@@ -1,0 +1,57 @@
+table Calendar
+	lineageTag: 45c63565-a563-4959-8281-338a5583977a
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: ca7a6f5a-7563-46fa-bffd-09cec6896114
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Day
+		dataType: string
+		lineageTag: 80cca9bf-9c40-4db8-b1ce-7f06adb31116
+		summarizeBy: none
+		sourceColumn: Day_Name
+		sortByColumn: 'Day Num'
+
+	column 'Day Num'
+		dataType: int64
+		isHidden
+		lineageTag: 69919ca6-e5b4-4013-85f1-00ad8c1c071d
+		summarizeBy: none
+		sourceColumn: Day_Num
+
+	column Month
+		dataType: string
+		lineageTag: d9e31963-6e23-4c3f-98ed-c72b94e4d465
+		summarizeBy: none
+		sourceColumn: Month_Name
+		sortByColumn: 'Month Num'
+
+	column 'Month Num'
+		dataType: int64
+		isHidden
+		lineageTag: d0dbf72a-bacb-40b4-a2cd-e8e95d05e837
+		summarizeBy: none
+		sourceColumn: Month_Num
+
+	column 'Day Type'
+		dataType: string
+		lineageTag: eac6269d-a9fa-44f3-8c54-9f76f4e47846
+		summarizeBy: none
+		sourceColumn: Day_Type
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "calendar.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"Date", type date}, {"Day_Name", type text}, {"Day_Num", Int64.Type}, {"Month_Name", type text}, {"Month_Num", Int64.Type}, {"Day_Type", type text}}, "en-US")
+				in
+				    Typed
+

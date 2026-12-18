@@ -1,0 +1,139 @@
+table Rides
+	lineageTag: 274a0a65-8abc-472f-8670-fab1715acf95
+
+	measure 'Total Rides' = COUNTROWS(Rides)
+		formatString: #,0
+		lineageTag: cbd78f2e-8ae0-4910-90b9-b69c5cd3b09d
+
+	measure 'Completed Rides' = CALCULATE([Total Rides], Rides[Status] = "Completed")
+		formatString: #,0
+		lineageTag: 32faeba7-192a-4605-ba40-61447c524949
+
+	measure 'Canceled Rides' = CALCULATE([Total Rides], Rides[Status] = "Canceled")
+		formatString: #,0
+		lineageTag: a5490af6-930b-4ac5-b336-ef77097be4e8
+
+	measure 'Cancellation Rate' = DIVIDE([Canceled Rides], [Total Rides])
+		formatString: 0.0%
+		lineageTag: 5c657f42-626e-492e-a1c1-c3cdc71c2567
+
+	measure Revenue = SUM(Rides[Paid Amount])
+		formatString: \$#,0
+		lineageTag: 11d151a4-4414-4dd9-9b23-7a63a470df50
+
+	measure 'Revenue Full Months' = CALCULATE([Revenue], KEEPFILTERS('Calendar'[Month Num] < 12))
+		formatString: \$#,0
+		lineageTag: 80d63a9b-e64a-476f-9672-a14def70dbed
+
+	measure 'Lost Fares' = CALCULATE(SUM(Rides[Fare]), Rides[Status] = "Canceled")
+		formatString: \$#,0
+		lineageTag: 1bcc3d9c-5c62-45eb-9a6c-67afc267bed8
+
+	measure 'Average Rating' = AVERAGE(Rides[Score])
+		formatString: 0.00
+		lineageTag: d1629ab1-657a-4dd9-b167-a4f27c053760
+
+	measure 'Rides per Day' = DIVIDE([Total Rides], DISTINCTCOUNT(Rides[Ride Date]))
+		formatString: 0
+		lineageTag: 6675a044-f61f-443b-8458-c64907655d5a
+
+	measure 'Saturday Rides per Day' = CALCULATE([Rides per Day], KEEPFILTERS('Calendar'[Day] = "Sat"))
+		formatString: 0
+		lineageTag: a7ada97c-2bd2-41c0-bd51-9d987ea34320
+
+	measure 'Low Driver Rating' =
+			VAR AllRides = CALCULATE([Completed Rides], ALL('Calendar'))
+			VAR AllRating = CALCULATE([Average Rating], ALL('Calendar'))
+			RETURN
+			    IF(AllRides >= 100 && AllRating < 4, [Average Rating])
+		formatString: 0.00
+		lineageTag: 1cd5d7fc-57db-441b-a2d5-dd7b3ed6e9d3
+
+	measure 'Top 10% Share' =
+			VAR Spend = FILTER(ADDCOLUMNS(VALUES(Rides[Customer ID]), "@Spent", [Revenue]), [@Spent] > 0)
+			VAR TopCustomers = ROUNDUP(COUNTROWS(Spend) * 0.1, 0)
+			RETURN
+			    DIVIDE(SUMX(TOPN(TopCustomers, Spend, [@Spent]), [@Spent]), [Revenue])
+		formatString: 0.0%
+		lineageTag: 7c1a8c76-5383-4412-bfe5-620f32c2df93
+
+	column 'Ride ID'
+		dataType: int64
+		isHidden
+		lineageTag: befe3af9-c4eb-46b2-93c2-6365c1af6fc4
+		summarizeBy: none
+		sourceColumn: Ride_ID
+
+	column 'Customer ID'
+		dataType: int64
+		isHidden
+		lineageTag: a74c1b83-8046-4784-ab14-53f4f6eed556
+		summarizeBy: none
+		sourceColumn: Cust_ID
+
+	column 'Driver ID'
+		dataType: int64
+		isHidden
+		lineageTag: 9ad94251-7fbf-4cf3-8d16-ecd4764c2652
+		summarizeBy: none
+		sourceColumn: Emp_Id
+
+	column 'Ride Date'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 86a1b65d-7bb7-47a9-9916-4aa213322857
+		summarizeBy: none
+		sourceColumn: Ride_Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Hour Num'
+		dataType: int64
+		isHidden
+		lineageTag: 0d940601-55cb-4bac-b79c-ac79af07d4d0
+		summarizeBy: none
+		sourceColumn: Hour_Num
+
+	column Hour
+		dataType: string
+		lineageTag: e3c87f4a-5d3a-4678-a65e-98307ef38e09
+		summarizeBy: none
+		sourceColumn: Hour
+		sortByColumn: 'Hour Num'
+
+	column Status
+		dataType: string
+		lineageTag: 46d2439e-895c-4838-a0a0-e3a7db9e7b9e
+		summarizeBy: none
+		sourceColumn: Ride_Status
+
+	column Fare
+		dataType: double
+		lineageTag: 73e74e00-6e8a-4099-9eb3-a18465cb93fd
+		summarizeBy: none
+		sourceColumn: Fare
+
+	column 'Paid Amount'
+		dataType: double
+		lineageTag: 4e095c00-632d-40ee-90dd-6cda33fd89c0
+		summarizeBy: none
+		sourceColumn: Paid_Amount
+
+	column Score
+		dataType: int64
+		lineageTag: 62630e02-4fec-48c2-998b-8ce42bdc99f2
+		summarizeBy: none
+		sourceColumn: Score
+
+	partition Rides = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "rides.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"Ride_ID", Int64.Type}, {"Cust_ID", Int64.Type}, {"Emp_Id", Int64.Type}, {"Ride_Status", type text}, {"Fare", type number}, {"Paid_Amount", type number}, {"Score", Int64.Type}, {"Ride_Date", type date}, {"Hour_Num", Int64.Type}, {"Hour", type text}}, "en-US")
+				in
+				    Typed
+

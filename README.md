@@ -17,6 +17,8 @@ The ride data is made up, so these aren't real-world results, but they show the 
 - The top 10% of paying customers (37 people) bring in about 52% of the revenue.
 - Saturdays with a game or concert get about 126 rides, and a normal Saturday gets about 52.
 
+![EnRoute dashboard](dashboard/dashboard.png)
+
 ## What I learned
 
 Having a solid blueprint before building the ERD saved me a lot of time. I started with the Level-0 diagram and then condensed it into the context diagram. Around that point, I started learning about password hashing and payment tokens, so I broke the first process, customer registration, out into its own Level-1 diagram to show exactly how that data gets handled.
@@ -37,7 +39,7 @@ Cards work in a similar way with payment tokens. The payment processor holds the
 ## AI USE
 How I used AI in this project: I used AI in a multitude of ways to increase my productivity. What I think is the most important way that I used AI was to teach me concepts that I was uncomfortable with and, in some cases, I just hadn't learned yet. Using AI as a teacher is such an important tool when it comes to learning; Claude would help explain concepts to me and help me implement them when I would become stuck, but there is a caveat: you must be able to check the output that AI leads you to with your own knowledge and not blindly trust what it gives you. I also used it to help generate the tests that enforce my business rules as well as generate data that I can query to see different patterns that emerge.      
 
-For the SQL analysis, I wrote the demand and revenue queries myself. AI helped me refine them and wrote the rest.
+For the SQL analysis, I wrote the demand and revenue queries myself. AI helped me refine them and wrote the rest. AI also built the first version of the Power BI dashboard.
 
 AI Model: Claude Opus 5.5
 ## What's in this repo
@@ -52,8 +54,15 @@ enroute-systems-analysis/
 ├── python/
 │   ├── generate_data.py    # Rebuilds analytics_data.sql (optional)
 │   ├── run_reports.py      # Weekly Excel report (runs every Monday)
+│   ├── export_dashboard_data.py  # Exports the CSV files for the dashboard
 │   ├── connect_test.py     # Quick check that Python can reach the database
 │   └── tests/              # pytest suite: database rules, data generator, report
+├── dashboard/
+│   ├── EnRoute.pbip        # Power BI dashboard (open this one)
+│   ├── EnRoute.Report/     # Report page and charts
+│   ├── EnRoute.SemanticModel/  # Tables, relationships and measures
+│   ├── data/               # CSV files the dashboard reads
+│   └── dashboard.png       # Screenshot
 ├── reports/
 │   └── 2026-W49_weekly_report.xlsx   # Example weekly report
 ├── diagrams/
@@ -146,6 +155,22 @@ All of the people, cards and vehicles are fake. If you want to change the data, 
 
 ```bash
 python python/generate_data.py
+```
+
+## Dashboard
+
+The Power BI dashboard shows the key findings on one page, with a filter for the month. It reads three CSV files that `python/export_dashboard_data.py` pulls from MySQL. Emails, phone numbers, password hashes and payment tokens aren't exported.
+
+To open it:
+
+1. Open `dashboard/EnRoute.pbip` in Power BI Desktop.
+2. Go to **Transform data → Edit parameters** and set `DataFolder` to the full path of your `dashboard/data` folder. Keep the `\` at the end.
+3. Click **Refresh**.
+
+If the ride data changes, run the export again and refresh:
+
+```bash
+python python/export_dashboard_data.py
 ```
 
 ## Weekly report
@@ -241,4 +266,4 @@ ORDER BY r.Ride_ID;
 
 ## Tools
 
-MySQL · Microsoft Visio · ERD and DFD modeling · Python · pandas · SQLAlchemy · openpyxl · pytest · Windows Task Scheduler · Claude (AI)
+MySQL · Power BI · Microsoft Visio · ERD and DFD modeling · Python · pandas · SQLAlchemy · openpyxl · pytest · Windows Task Scheduler · Claude (AI)

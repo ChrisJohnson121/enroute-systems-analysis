@@ -1,0 +1,8 @@
+relationship rides_calendar
+	fromColumn: Rides.'Ride Date'
+	toColumn: Calendar.Date
+
+relationship rides_drivers
+	fromColumn: Rides.'Driver ID'
+	toColumn: Drivers.'Driver ID'
+

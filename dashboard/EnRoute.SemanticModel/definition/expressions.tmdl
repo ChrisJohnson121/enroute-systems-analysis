@@ -1,0 +1,5 @@
+expression DataFolder = "C:\enroute-systems-analysis\dashboard\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: a9bc1e5d-ef40-4977-8f5f-23d85c716ec7
+
+	annotation PBI_ResultType = Text
+
